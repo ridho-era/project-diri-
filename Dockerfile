@@ -15,6 +15,9 @@ RUN apt-get update \
        build-essential pkg-config default-libmysqlclient-dev mariadb-client \
     && rm -rf /var/lib/apt/lists/*
 
+# requirements-production.txt meng-include requirements.txt melalui:
+# -r requirements.txt. Keduanya harus tersedia di /app sebelum pip install.
+COPY requirements.txt ./requirements.txt
 COPY requirements-production.txt ./requirements-production.txt
 RUN python -m pip install --upgrade pip \
     && python -m pip install -r requirements-production.txt
