@@ -1,0 +1,6 @@
+{% extends "admin_panel/base.html" %}
+{% block title %}Ubah Guru BK | DIRI+{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Ubah akun Guru BK</h1><p>Alias saat ini: {{ teacher.username }}</p></header>
+<section class="module-card form-card"><form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" type="submit">Simpan</button> <a class="btn btn-outline-secondary" href="{% url 'dashboard:admin_teacher_list' %}">Kembali</a></form></section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Masuk | DIRI+{% endblock %}
+{% block auth_content %}
+<section class="auth-page auth-login-page" aria-labelledby="login-title">
+    <header class="auth-page-heading">
+        <span class="section-eyebrow">AKUN DIRI+</span>
+        <h1 id="login-title">Masuk ke akunmu</h1>
+        <p>Gunakan alias dan password yang diberikan oleh Admin sekolah.</p>
+    </header>
+    <div class="auth-shell">
+        <section class="auth-form-panel" aria-labelledby="login-form-title">
+            <div class="auth-form-heading">
+                <span class="auth-step-label">AKSES PENGGUNA</span>
+                <h2 id="login-form-title">Selamat datang kembali</h2>
+                <p>Masukkan informasi akun DIRI+ yang sudah disediakan untukmu.</p>
+            </div>
+            <form method="post" class="auth-form" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="auth-form-errors" role="alert" aria-live="assertive">
+                        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                    </div>
+                {% endif %}
+                <div class="auth-field">
+                    <label for="{{ form.username.id_for_label }}">Alias / nama akun</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}<p class="auth-field-error" role="alert">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="auth-field">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {% for error in form.password.errors %}<p class="auth-field-error" role="alert">{{ error }}</p>{% endfor %}
+                </div>
+                {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+                <button type="submit" class="btn btn-primary auth-submit">Masuk ke DIRI+</button>
+            </form>
+            <div class="auth-account-note">
+                <strong>Belum menerima akun?</strong>
+                <p>Akun siswa tidak dibuat melalui pendaftaran mandiri. Hubungi Admin sekolah untuk memperoleh akun.</p>
+            </div>
+            <p class="auth-help-prompt">Mengalami kendala? <a href="{% url 'core:help' %}">Lihat informasi bantuan</a>.</p>
+        </section>
+        <aside class="auth-info-panel" aria-labelledby="auth-info-title">
+            <div class="auth-info-mark" aria-hidden="true">D+</div>
+            <span class="auth-info-kicker">RUANG PRIBADI DIRI+</span>
+            <h2 id="auth-info-title">Refleksi yang tetap dalam kendalimu.</h2>
+            <p>Jurnal hanya tersimpan ketika kamu memilih untuk menyimpannya. Kamu juga menentukan apakah sebuah entri ingin dibagikan kepada Guru BK.</p>
+            <ul class="auth-benefits">
+                <li><span aria-hidden="true">✓</span> Jurnal tersimpan hanya setelah kamu memilih Simpan.</li>
+                <li><span aria-hidden="true">✓</span> Entri bersifat pribadi secara bawaan.</li>
+                <li><span aria-hidden="true">✓</span> Berbagi kepada Guru BK dapat dicabut kapan saja.</li>
+            </ul>
+            <div class="auth-privacy-note">
+                <strong>Privasi tetap penting.</strong>
+                <span>Admin tidak memiliki akses untuk membaca isi jurnal maupun catatan tindak lanjut.</span>
+            </div>
+        </aside>
+    </div>
+    <p class="auth-page-note">Gunakan akun milikmu sendiri. Jangan membagikan password kepada orang lain.</p>
+</section>
+{% endblock %}

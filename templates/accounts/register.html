@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Daftar siswa | DIRI+{% endblock %}
+{% block content %}
+<header class="page-header"><span class="section-eyebrow">AKUN SISWA</span><h1>Daftar akun</h1><p>Gunakan alias, password, dan kode gabung dari Guru BK. DIRI+ tidak meminta nama lengkap, NISN, alamat, atau surel.</p></header>
+<section class="module-card form-card"><h2>Informasi penggunaan data (versi {{ consent_version }})</h2><p>{{ consent_text }}</p><form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<button type="submit" class="btn btn-primary">Buat akun</button></form></section>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+    Kenali Emosi | DIRI+
+{% endblock %}
+
+
+{% block content %}
+
+<header class="page-header">
+
+    <span class="section-eyebrow">
+        MATERI PSIKOEDUKASI
+    </span>
+
+
+    <h1>
+        Kenali Emosi
+    </h1>
+
+
+    <p>
+        Emosi merupakan bagian dari pengalaman manusia.
+        Perasaan yang muncul bisa berbeda meskipun
+        situasinya serupa.
+    </p>
+
+</header>
+
+
+<section>
+
+    <div class="row g-3">
+
+        {% for emotion in emotions %}
+
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                {% include "partials/emotion_card.html" with emotion=emotion %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-state">
+
+                    <h2>
+                        Belum ada materi yang dipublikasikan
+                    </h2>
+
+                    <p>
+                        Materi pengenalan emosi akan muncul
+                        setelah diperiksa dan dipublikasikan
+                        oleh pengelola.
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="info-note mt-4">
+
+    <h2>
+        Setiap orang bisa merasakan hal berbeda
+    </h2>
+
+
+    <p>
+        Deskripsi dan contoh pada halaman ini merupakan
+        bahan belajar. Kamu tidak harus mengalami semua
+        tanda yang disebutkan.
+    </p>
+
+</section>
+
+
+{% endblock %}

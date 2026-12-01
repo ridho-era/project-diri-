@@ -1,0 +1,9 @@
+{% extends "guru/base.html" %}
+{% block title %}Ringkasan kelas | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-page-heading"><div><span class="teacher-kicker">LAPORAN AGREGAT</span><h1>Ringkasan kelas</h1><p>Ringkasan hanya ditampilkan ketika jumlah siswa aktif mencukupi untuk menjaga kerahasiaan individu.</p></div></header>
+{% if not eligible %}<section class="teacher-panel teacher-threshold-notice"><span aria-hidden="true">ⓘ</span><div><h2>Ringkasan belum tersedia</h2><p>Dibutuhkan minimal 5 siswa aktif agar data agregat tidak mengarah pada identitas individu. Saat ini terdapat <strong>{{ student_count }} siswa aktif</strong>.</p></div></section>{% else %}
+<div class="teacher-stat-grid teacher-stat-grid-compact"><article class="teacher-stat-card"><span class="teacher-stat-label">Siswa aktif</span><strong>{{ student_count }}</strong><span class="teacher-stat-note">Ambang privasi terpenuhi</span></article><article class="teacher-stat-card"><span class="teacher-stat-label">Jurnal dibagikan</span><strong>{{ total_entries }}</strong><span class="teacher-stat-note">Entri yang dapat dibaca Guru BK</span></article></div>
+<div class="teacher-detail-grid"><section class="teacher-panel"><h2>Entri dibagikan per minggu</h2>{% for row in weekly %}<div class="teacher-metric-row"><span>{{ row.week|date:"d M Y" }}</span><strong>{{ row.total }}</strong></div>{% empty %}<p>Belum ada entri yang dibagikan.</p>{% endfor %}</section><section class="teacher-panel"><h2>Sebaran emosi agregat</h2>{% for row in emotions %}<div class="teacher-metric-row"><span>{{ row.emotion__name }}</span><strong>{{ row.total }}</strong></div>{% empty %}<p>Belum ada data emosi.</p>{% endfor %}</section></div>
+{% endif %}<p class="teacher-privacy-note"><span aria-hidden="true">ⓘ</span> Ringkasan ini bukan skor emosi, diagnosis, atau penilaian risiko.</p>
+{% endblock %}

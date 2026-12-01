@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+    {{ emotion.name }} | Kenali Emosi | DIRI+
+{% endblock %}
+
+
+{% block content %}
+
+<nav
+    aria-label="Breadcrumb"
+    class="site-breadcrumb"
+>
+
+    <ol>
+
+        <li>
+            <a href="{% url 'core:home' %}">
+                Beranda
+            </a>
+        </li>
+
+
+        <li>
+            <a href="{% url 'emotions:list' %}">
+                Kenali Emosi
+            </a>
+        </li>
+
+
+        <li aria-current="page">
+            {{ emotion.name }}
+        </li>
+
+    </ol>
+
+</nav>
+
+
+<article class="emotion-detail-card">
+
+    <span class="section-eyebrow">
+        MATERI PENGENALAN EMOSI
+    </span>
+
+
+    <h1 class="emotion-detail-title">
+        {{ emotion.name }}
+    </h1>
+
+
+    <div class="emotion-detail-section">
+
+        <h2>
+            Apa arti perasaan ini?
+        </h2>
+
+
+        <p>
+            {{ emotion.description }}
+        </p>
+
+    </div>
+
+
+    {% if emotion.common_signs %}
+
+        <div class="emotion-detail-section">
+
+            <h2>
+                Hal yang mungkin dirasakan
+            </h2>
+
+
+            <p>
+                {{ emotion.common_signs }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    {% if emotion.sample_expression %}
+
+        <div class="emotion-quote">
+
+            <h2>
+                Contoh ungkapan
+            </h2>
+
+
+            <p>
+                “{{ emotion.sample_expression }}”
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="info-note">
+        <h2>Setiap orang dapat merasakan hal berbeda</h2>
+        <p>Deskripsi ini merupakan bahan belajar, bukan ukuran untuk menilai dirimu. Kamu tidak harus mengalami semua tanda yang disebutkan.</p>
+    </div>
+
+    {% if related_strategies %}
+        <section class="emotion-detail-section">
+            <h2>Strategi yang berkaitan</h2>
+            <ul>
+                {% for relation in related_strategies %}
+                    <li><a href="{% url 'reflection:strategies' %}#strategy-card-{{ relation.strategy_id }}">{{ relation.strategy.display_title }}</a>{% if relation.note %} — {{ relation.note }}{% endif %}</li>
+                {% endfor %}
+            </ul>
+            <p class="small text-secondary">Keterkaitan ini adalah bahan belajar, bukan rekomendasi otomatis untuk keadaanmu.</p>
+        </section>
+    {% endif %}
+
+    {% if emotion.nuance_note %}
+
+        <div class="info-note">
+
+            <h2>
+                Hal yang perlu diingat
+            </h2>
+
+
+            <p>
+                {{ emotion.nuance_note }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+
+        <a
+            href="{% url 'emotions:list' %}"
+            class="btn btn-outline-primary"
+        >
+            Kembali ke daftar emosi
+        </a>
+
+
+        <a
+            href="{% url 'core:home' %}"
+            class="btn btn-primary"
+        >
+            Kembali ke beranda
+        </a>
+
+    </div>
+
+</article>
+
+
+{% endblock %}

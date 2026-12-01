@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+    {{ page.title }} | DIRI+
+{% endblock %}
+
+
+{% block content %}
+
+<nav
+    aria-label="Breadcrumb"
+    class="site-breadcrumb"
+>
+
+    <ol>
+
+        <li>
+            <a href="{% url 'core:home' %}">
+                Beranda
+            </a>
+        </li>
+
+
+        <li aria-current="page">
+            {{ page.title }}
+        </li>
+
+    </ol>
+
+</nav>
+
+
+<article class="page-content-card">
+
+    <header class="page-content-header">
+
+        <span class="section-eyebrow">
+            INFORMASI DIRI+
+        </span>
+
+
+        <h1>
+            {{ page.title }}
+        </h1>
+
+
+        {% if page.summary %}
+
+            <p>
+                {{ page.summary }}
+            </p>
+
+        {% endif %}
+
+    </header>
+
+
+    <div class="page-content-body">
+
+        {{ page.body|linebreaks }}
+
+    </div>
+
+
+    <div class="mt-4">
+
+        <a
+            href="{% url 'core:home' %}"
+            class="btn btn-outline-primary"
+        >
+            Kembali ke beranda
+        </a>
+
+    </div>
+
+</article>
+
+
+{% endblock %}

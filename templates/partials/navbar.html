@@ -1,0 +1,56 @@
+{% load static %}
+<nav class="navbar navbar-expand-xl site-navbar" aria-label="Navigasi utama">
+    <div class="container">
+        <a class="navbar-brand site-brand" href="{% url 'core:home' %}" aria-label="DIRI+ beranda"><img src="{% static 'images/diri-plus-logo-horizontal.webp' %}" alt="DIRI+ — Kenali, Pahami, Tumbuh" width="220" height="63" fetchpriority="high"></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Buka atau tutup navigasi">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavigation">
+            <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'core:home' %}"{% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Beranda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'emotions:list' %}">Kenali Emosi</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="publicActivitiesMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="publicActivitiesMenu">
+                        <li><a class="dropdown-item" href="{% url 'situations:list' %}">Kartu Situasi</a></li>
+                        <li><a class="dropdown-item" href="{% url 'reflection:pause' %}">Langkah Jeda</a></li>
+                        <li><a class="dropdown-item" href="{% url 'reflection:reflection' %}">Refleksi Diri</a></li>
+                        <li><a class="dropdown-item" href="{% url 'reflection:strategies' %}">Strategi Menghadapi Situasi</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'core:page_detail' 'tentang' %}">Tentang</a>
+                </li>
+
+                {% if request.user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link nav-dashboard-link" href="{{ request.user.dashboard_url }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:profile' %}">Profil</a>
+                    </li>
+                    <li class="nav-item nav-logout-item">
+                        <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                            {% csrf_token %}
+                            <button class="btn btn-outline-primary nav-logout" type="submit">Keluar</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li class="nav-item nav-auth-item">
+                        <a class="btn btn-primary" href="{% url 'accounts:login' %}">Masuk</a>
+                    </li>
+                {% endif %}
+
+                <li class="nav-item nav-help-item">
+                    <a class="btn btn-outline-primary" href="{% url 'core:help' %}">Hubungi Guru BK</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

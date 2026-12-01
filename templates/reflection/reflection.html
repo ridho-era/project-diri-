@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Lembar Refleksi | DIRI+
+{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+
+    <span class="section-eyebrow">
+        REFLEKSI DIRI
+    </span>
+
+    <h1>Lembar Refleksi</h1>
+
+    <p>
+        Luangkan waktu untuk memahami situasi,
+        perasaan, kebutuhan, dan pilihan responsmu.
+    </p>
+
+</header>
+
+
+<section class="privacy-warning">
+
+    <h2>Privasi jawabanmu</h2>
+
+    {% if journal_mode %}
+        <p><strong>Mode Jurnal aktif.</strong> Jawaban hanya akan masuk ke jurnal pribadimu ketika kamu menekan tombol “Simpan ke jurnal saya”. Tanpa menekan tombol itu, jawaban tetap berada di memori halaman.</p>
+        <p>Jurnal bersifat pribadi. Guru BK kelasmu hanya dapat membaca entri yang kamu bagikan sendiri. Admin tidak dapat membaca isi jurnal.</p>
+    {% else %}
+        <p><strong>Jawabanmu tidak tersimpan.</strong> Jawaban hanya diproses sementara di halaman ini dan tidak dikirim ke server, tidak disimpan ke database, serta tidak menggunakan localStorage.</p>
+    {% endif %}
+
+    <p>
+        Orang yang dapat melihat layar atau perangkatmu
+        mungkin tetap bisa melihat tulisanmu. Gunakan
+        perangkat yang nyaman dan jangan masukkan informasi
+        pribadi seperti nama lengkap atau NISN.
+    </p>
+
+    <p class="mb-0">
+        Ketika halaman ditutup atau dimuat ulang,
+        jawaban yang belum kamu unduh akan hilang.
+    </p>
+
+</section>
+
+
+<section class="safety-note mt-3">
+
+    <h2>Jaga kenyamananmu</h2>
+
+    <p>
+        Kamu boleh melewati pertanyaan apa pun.
+        Jika kegiatan ini membuatmu merasa tidak nyaman,
+        berhentilah dan pertimbangkan untuk berbicara
+        dengan guru BK atau orang dewasa tepercaya.
+    </p>
+
+    <p class="mb-0">
+        DIRI+ bukan layanan konseling darurat.
+        Jika kamu sedang berada dalam bahaya,
+        segera hubungi orang dewasa tepercaya
+        atau layanan pertolongan resmi di lingkunganmu.
+    </p>
+
+</section>
+
+
+<section class="module-card reflection-workspace mt-4">
+
+    <div class="module-progress-header">
+
+        <span id="reflection-step-label">
+            Langkah 1: Situasi
+        </span>
+
+        <span id="reflection-step-count">
+            1 dari 4
+        </span>
+
+    </div>
+
+
+    <div
+        class="module-progress-track"
+        role="progressbar"
+        aria-label="Langkah refleksi"
+        aria-valuemin="1"
+        aria-valuemax="4"
+        aria-valuenow="1"
+        id="reflection-progress"
+    >
+
+        <div
+            id="reflection-progress-bar"
+            class="module-progress-bar"
+        ></div>
+
+    </div>
+
+
+    <div id="reflection-step-container">
+
+        {% for group in question_groups %}
+
+            <section
+                class="reflection-step"
+                data-reflection-step
+                data-step-key="{{ group.key }}"
+                data-step-label="{{ group.label }}"
+                {% if not forloop.first %}hidden{% endif %}
+            >
+
+                <span class="section-eyebrow">
+                    LANGKAH {{ forloop.counter }}
+                </span>
+
+
+                <h2>
+                    {{ group.label }}
+                </h2>
+
+
+                <p>
+                    {{ group.description }}
+                </p>
+
+
+                {% for question in group.questions %}
+
+                    <div class="reflection-field">
+
+                        <label
+                            for="reflection-question-{{ question.pk }}"
+                        >
+                            {{ question.display_prompt }}
+                        </label>
+
+
+                        {% if question.display_helper_text %}
+
+                            <p class="field-hint">
+                                {{ question.display_helper_text }}
+                            </p>
+
+                        {% endif %}
+
+
+                        <textarea
+                            id="reflection-question-{{ question.pk }}"
+                            class="form-control reflection-textarea"
+                            data-answer-field
+                            data-question-id="{{ question.pk }}"
+                            data-question-label="{{ question.display_prompt }}"
+                            rows="4"
+                            placeholder="Tuliskan jawabanmu di sini..."
+                            aria-label="{{ question.display_prompt }}"
+                        ></textarea>
+
+
+                        {% if question.is_skippable %}
+
+                            <span class="field-hint">
+                                Pertanyaan ini boleh dilewati.
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="empty-state">
+                        Pertanyaan pada langkah ini
+                        belum dipublikasikan.
+                        Kamu tetap dapat melewati langkah ini.
+                    </p>
+
+                {% endfor %}
+
+
+                {% if group.key == "emotion" %}
+
+                    <div class="reflection-field">
+
+                        <label for="reflection-strength">
+                            Hal atau kekuatan apa yang dapat membantumu?
+                        </label>
+
+                        <p class="field-hint">
+                            Misalnya pengalaman sebelumnya,
+                            orang yang dapat mendukungmu,
+                            atau kemampuan yang ingin kamu gunakan.
+                        </p>
+
+                        <textarea
+                            id="reflection-strength"
+                            class="form-control reflection-textarea"
+                            data-answer-field="strength"
+                            data-question-label="Hal atau kekuatan yang dapat membantu"
+                            rows="4"
+                            placeholder="Tuliskan hal yang dapat membantumu..."
+                        ></textarea>
+
+                        <span class="field-hint">
+                            Bagian ini boleh dilewati.
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endfor %}
+
+    </div>
+
+
+    <p
+        id="reflection-status"
+        class="sr-status"
+        aria-live="polite"
+    ></p>
+
+
+    <div class="module-navigation">
+
+        <button
+            type="button"
+            id="reflection-previous"
+            class="btn btn-outline-primary"
+            disabled
+        >
+            Sebelumnya
+        </button>
+
+
+        <div class="module-navigation-right">
+
+            <button
+                type="button"
+                id="reflection-skip"
+                class="btn btn-outline-primary"
+            >
+                Lewati
+            </button>
+
+
+            <button
+                type="button"
+                id="reflection-next"
+                class="btn btn-primary"
+            >
+                Berikutnya
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="module-card mt-4">
+
+    <h2>Pengelolaan jawaban</h2>
+
+    <p>Setelah selesai, kamu dapat mencetak atau mengunduh hasil melalui browser. Berkas dibuat di perangkat yang sedang digunakan.</p>
+    {% if journal_mode %}
+        <p>Jurnal ini bukan pemantauan. Jika kamu merasa tidak aman, hubungi guru BK sekarang.</p>
+        <button type="button" id="reflection-save-journal" class="btn btn-success mb-3">Simpan ke jurnal saya</button>
+        <p id="reflection-save-status" class="small" aria-live="polite"></p>
+        <form id="journal-save-form" method="post" action="{% url 'dashboard:journal_new' %}" hidden>
+            {% csrf_token %}
+            <input type="hidden" name="entry_date" value="{{ today }}">
+            <input type="hidden" name="situation" id="journal-situation">
+            <input type="hidden" name="need" id="journal-need">
+            <input type="hidden" name="note" id="journal-note">
+        </form>
+    {% endif %}
+
+
+    <div class="d-flex flex-column flex-sm-row gap-2">
+
+        <button
+            type="button"
+            id="reflection-print"
+            class="btn btn-outline-primary"
+        >
+            Cetak / Simpan PDF
+        </button>
+
+
+        <button
+            type="button"
+            id="reflection-download"
+            class="btn btn-primary"
+        >
+            Unduh jawaban (.txt)
+        </button>
+
+
+        <button
+            type="button"
+            id="reflection-clear"
+            class="btn btn-outline-danger"
+        >
+            Hapus semua jawaban
+        </button>
+
+    </div>
+
+
+    <p
+        id="reflection-export-status"
+        class="small text-secondary mt-3 mb-0"
+        aria-live="polite"
+    ></p>
+
+</section>
+
+
+<section
+    id="reflection-print-summary"
+    class="print-area"
+    hidden
+>
+    <h1>Catatan Refleksi DIRI+</h1>
+
+    <p>
+        Catatan pribadi yang dibuat di perangkat.
+        Dokumen ini bukan hasil diagnosis atau penilaian.
+    </p>
+
+    <div id="reflection-summary-content"></div>
+
+    <p class="mt-4">
+        Catatan ini dibuat oleh pengguna melalui browser.
+    </p>
+</section>
+
+
+<div class="mt-4">
+
+    <a
+        href="{% url 'core:home' %}"
+        class="btn btn-outline-primary"
+    >
+        Kembali ke beranda
+    </a>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+{% load static %}
+
+<script
+    src="{% static 'js/reflection.js' %}"
+    defer
+></script>
+
+{% endblock %}

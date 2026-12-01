@@ -1,0 +1,50 @@
+{% extends "guru/base.html" %}
+{% block title %}Data siswa | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-page-heading">
+    <div><span class="teacher-kicker">MANAJEMEN KELAS</span><h1>Data siswa</h1><p>Kelola akun siswa di kelas yang berada dalam tanggung jawabmu. Daftar ini hanya menampilkan alias, kelas, dan status akun, bukan isi jurnal pribadi.</p></div>
+    <a class="btn btn-outline-primary" href="{% url 'dashboard:teacher_class_list' %}">Kelola kelas</a>
+</header>
+<div class="teacher-stat-grid teacher-stat-grid-compact">
+    <article class="teacher-stat-card"><span class="teacher-stat-label">Total siswa</span><strong>{{ total_students }}</strong><span class="teacher-stat-note">Di kelas yang kamu kelola</span></article>
+    <article class="teacher-stat-card"><span class="teacher-stat-label">Siswa aktif</span><strong>{{ active_students }}</strong><span class="teacher-stat-note">Dapat menggunakan akun</span></article>
+    <article class="teacher-stat-card"><span class="teacher-stat-label">Siswa nonaktif</span><strong>{{ inactive_students }}</strong><span class="teacher-stat-note">Akses akun dinonaktifkan</span></article>
+</div>
+<section class="teacher-panel teacher-list-panel">
+    <div class="teacher-panel-heading"><div><h2>Daftar siswa</h2><p>Gunakan pencarian atau filter untuk menemukan akun.</p></div><span class="teacher-result-count">{{ profiles|length }} ditampilkan</span></div>
+    <form method="get" class="teacher-filter-bar">
+        <div class="teacher-search-field"><label for="student-search">Cari alias</label><input id="student-search" type="search" name="q" value="{{ search_query }}" placeholder="Ketik alias siswa"></div>
+        <div><label for="student-class">Kelas</label><select id="student-class" name="kelas" class="form-select"><option value="">Semua kelas</option>{% for cls in filter_classes %}<option value="{{ cls.pk }}" {% if selected_class == cls.pk|stringformat:'s' %}selected{% endif %}>{{ cls.name }}</option>{% endfor %}</select></div>
+        <div><label for="student-status">Status</label><select id="student-status" name="status" class="form-select"><option value="">Semua status</option><option value="aktif" {% if selected_status == 'aktif' %}selected{% endif %}>Aktif</option><option value="nonaktif" {% if selected_status == 'nonaktif' %}selected{% endif %}>Nonaktif</option></select></div>
+        <div class="teacher-filter-actions"><button type="submit" class="btn btn-primary">Terapkan</button><a class="btn btn-outline-secondary" href="{% url 'dashboard:teacher_student_list' %}">Reset</a></div>
+    </form>
+    <div class="table-responsive teacher-table-wrap">
+        <table class="table teacher-table teacher-student-table align-middle">
+            <thead><tr><th scope="col">Siswa</th><th scope="col">Kelas</th><th scope="col">Status akun</th><th scope="col" class="text-end">Tindakan</th></tr></thead>
+            <tbody>
+            {% for profile in profiles %}
+                <tr>
+                    <td><div class="teacher-student-cell"><span class="teacher-student-avatar" aria-hidden="true">{{ profile.user.username|slice:":1"|upper }}</span><div><strong>{{ profile.user.username }}</strong><small>Alias siswa</small></div></div></td>
+                    <td><span class="teacher-class-pill">{{ profile.school_class.name }}</span></td>
+                    <td>{% if profile.user.is_active %}<span class="teacher-status-pill is-active">Aktif</span>{% else %}<span class="teacher-status-pill is-inactive">Nonaktif</span>{% endif %}</td>
+                    <td class="text-end">
+                        <details class="teacher-action-menu">
+                            <summary aria-label="Tindakan untuk {{ profile.user.username }}">Kelola <span aria-hidden="true">⌄</span></summary>
+                            <div class="teacher-action-popover">
+                                <a href="{% url 'dashboard:teacher_student_reset_password' profile.user.pk %}">Reset password</a>
+                                <form method="post" action="{% url 'dashboard:teacher_student_status' profile.user.pk %}">{% csrf_token %}<button type="submit">{% if profile.user.is_active %}Nonaktifkan akun{% else %}Aktifkan akun{% endif %}</button></form>
+                                <form method="post" action="{% url 'dashboard:teacher_student_transfer' profile.user.pk %}" class="teacher-transfer-form">{% csrf_token %}<label for="class-{{ profile.user.pk }}">Pindahkan ke kelas</label><select id="class-{{ profile.user.pk }}" name="school_class" class="form-select form-select-sm">{% for cls in classes %}<option value="{{ cls.pk }}" {% if profile.school_class_id == cls.pk %}selected{% endif %}>{{ cls.name }}</option>{% endfor %}</select><button type="submit">Pindahkan</button></form>
+                                <a class="is-danger" href="{% url 'dashboard:teacher_student_delete' profile.user.pk %}">Hapus akun</a>
+                            </div>
+                        </details>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4"><div class="teacher-empty-state"><strong>Tidak ada siswa ditemukan</strong><span>Coba ubah kata pencarian atau filter kelas dan status.</span></div></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="teacher-privacy-note"><span aria-hidden="true">ⓘ</span> Guru BK hanya dapat mengelola siswa pada kelas miliknya. Isi jurnal pribadi tidak ditampilkan di halaman ini.</p>
+</section>
+{% endblock %}

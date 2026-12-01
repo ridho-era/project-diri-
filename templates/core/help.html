@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+    Bantuan | DIRI+
+{% endblock %}
+
+
+{% block content %}
+
+<header class="page-header">
+
+    <span class="section-eyebrow">
+        DUKUNGAN DAN BANTUAN
+    </span>
+
+
+    <h1>
+        Butuh bicara dengan seseorang?
+    </h1>
+
+
+    <p>
+        Kamu tidak harus menghadapi semuanya sendirian.
+        Berbicara dengan guru BK atau orang dewasa
+        yang kamu percaya dapat menjadi salah satu pilihan.
+    </p>
+
+</header>
+
+
+<section class="content-section">
+
+    <h2>
+        Kontak Guru BK
+    </h2>
+
+
+    <p>
+        Berikut informasi kontak yang disediakan sekolah.
+    </p>
+
+
+    <div class="row g-3">
+
+        {% for contact in contacts %}
+
+            <div class="col-12 col-md-6">
+
+                <article class="contact-card h-100">
+
+                    <h3>
+                        {{ contact.service_name }}
+                    </h3>
+
+
+                    {% if contact.is_placeholder %}
+
+                        <span class="placeholder-label">
+                            Kontak contoh — akan dilengkapi sekolah dan belum diverifikasi
+                        </span>
+
+
+                        <p>
+                            Informasi kontak ini belum diisi
+                            oleh sekolah. Hubungi pihak sekolah
+                            untuk memperoleh informasi resmi.
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            {{ contact.description }}
+                        </p>
+
+
+                        {% if contact.phone %}
+
+                            <p>
+                                <strong>Telepon:</strong>
+                                {{ contact.phone }}
+                            </p>
+
+                        {% endif %}
+
+
+                        {% if contact.whatsapp %}
+
+                            <p>
+                                <strong>WhatsApp:</strong>
+                                {{ contact.whatsapp }}
+                            </p>
+
+                        {% endif %}
+
+
+                        {% if contact.email %}
+
+                            <p>
+                                <strong>Email:</strong>
+                                {{ contact.email }}
+                            </p>
+
+                        {% endif %}
+
+
+                        {% if contact.location %}
+
+                            <p>
+                                <strong>Lokasi:</strong>
+                                {{ contact.location }}
+                            </p>
+
+                        {% endif %}
+
+
+                        {% if contact.service_hours %}
+
+                            <p>
+                                <strong>Jam layanan:</strong>
+                                {{ contact.service_hours }}
+                            </p>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </article>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-state">
+
+                    <h3>
+                        Informasi kontak belum tersedia
+                    </h3>
+
+
+                    <p>
+                        Sekolah perlu mengisi dan mempublikasikan
+                        informasi kontak Guru BK.
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="content-section">
+
+    <h2>
+        Sumber bantuan resmi yang telah diverifikasi sekolah
+    </h2>
+
+
+    <div class="row g-3">
+
+        {% for resource in resources %}
+
+            <div class="col-12 col-md-6">
+
+                <article class="contact-card h-100">
+
+                    <h3>
+                        {{ resource.title }}
+                    </h3>
+
+
+                    <p>
+                        {{ resource.description }}
+                    </p>
+
+
+                    {% if resource.contact_phone %}
+
+                        <p>
+                            <strong>Kontak:</strong>
+                            {{ resource.contact_phone }}
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if resource.availability %}
+
+                        <p>
+                            <strong>Ketersediaan:</strong>
+                            {{ resource.availability }}
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if resource.guidance %}
+
+                        <p>
+                            {{ resource.guidance }}
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if resource.website_url %}
+
+                        <a
+                            href="{{ resource.website_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Kunjungi sumber informasi
+                        </a>
+
+                    {% endif %}
+
+                </article>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12">
+
+                <p>
+                    Belum ada rujukan resmi yang telah diverifikasi
+                    yang dipublikasikan.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="info-note">
+
+    <h2>
+        Perlu diketahui
+    </h2>
+
+
+    <p>
+        DIRI+ bukan layanan konseling darurat dan tidak
+        memantau keadaan pengguna secara langsung.
+    </p>
+
+
+    <p>
+        Apabila kamu merasa membutuhkan pertolongan segera,
+        hubungi orang dewasa tepercaya atau layanan
+        pertolongan resmi yang tersedia di lingkunganmu.
+    </p>
+
+</section>
+
+
+{% endblock %}

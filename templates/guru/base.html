@@ -1,0 +1,107 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14584f">
+    <meta name="description" content="Ruang kerja Guru BK DIRI+ untuk mengelola kelas, konten, dan pendampingan siswa.">
+    <title>{% block title %}Ruang Guru BK | DIRI+{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/diri-plus-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modules.css' %}">
+    <link rel="stylesheet" href="{% static 'css/guru-dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="teacher-dashboard-body">
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+    <div class="teacher-layout">
+        <div class="teacher-sidebar-overlay" data-sidebar-close hidden></div>
+        <aside class="teacher-sidebar" id="teacher-sidebar" aria-label="Navigasi Guru BK">
+            <div class="teacher-sidebar-brand-wrap">
+                <a class="teacher-sidebar-brand" href="{% url 'dashboard:teacher_home' %}" aria-label="DIRI+ Dashboard Guru BK"><img src="{% static 'images/diri-plus-logo-horizontal-light.webp' %}" alt="DIRI+" width="220" height="63"></a>
+                <span class="teacher-sidebar-subtitle">RUANG GURU BK</span>
+                <button class="teacher-sidebar-close" type="button" data-sidebar-close aria-label="Tutup menu">×</button>
+            </div>
+
+            <nav class="teacher-side-nav">
+                <span class="teacher-nav-label">UTAMA</span>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'teacher_home' %}is-active{% endif %}" href="{% url 'dashboard:teacher_home' %}">
+                    <span class="teacher-nav-icon" aria-hidden="true">⌂</span><span>Ringkasan</span>
+                </a>
+
+                <span class="teacher-nav-label">MANAJEMEN KELAS</span>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'teacher_class_list' or request.resolver_match.url_name == 'teacher_class_new' or request.resolver_match.url_name == 'teacher_class_update' or request.resolver_match.url_name == 'teacher_class_delete' %}is-active{% endif %}" href="{% url 'dashboard:teacher_class_list' %}">
+                    <span class="teacher-nav-icon" aria-hidden="true">▦</span><span>Kelas dan kode gabung</span>
+                </a>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'teacher_student_list' or request.resolver_match.url_name == 'teacher_student_status' or request.resolver_match.url_name == 'teacher_student_transfer' or request.resolver_match.url_name == 'teacher_student_reset_password' or request.resolver_match.url_name == 'teacher_student_delete' %}is-active{% endif %}" href="{% url 'dashboard:teacher_student_list' %}">
+                    <span class="teacher-nav-icon" aria-hidden="true">♙</span><span>Data siswa</span>
+                </a>
+
+                <span class="teacher-nav-label">PENDAMPINGAN</span>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'teacher_shared_journal_list' or request.resolver_match.url_name == 'teacher_shared_journal_detail' %}is-active{% endif %}" href="{% url 'dashboard:teacher_shared_journal_list' %}">
+                    <span class="teacher-nav-icon" aria-hidden="true">▤</span><span>Jurnal dibagikan</span>
+                </a>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'teacher_help_list' or request.resolver_match.url_name == 'teacher_help_detail' %}is-active{% endif %}" href="{% url 'dashboard:teacher_help_list' %}">
+                    <span class="teacher-nav-icon" aria-hidden="true">♡</span><span>Permintaan bantuan</span>
+                </a>
+
+                <span class="teacher-nav-label">KONTEN EDUKASI</span>
+                <a class="teacher-nav-link {% if kind == 'emosi' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'emosi' %}"><span class="teacher-nav-icon" aria-hidden="true">◉</span><span>Kenali emosi</span></a>
+                <a class="teacher-nav-link {% if kind == 'situasi' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'situasi' %}"><span class="teacher-nav-icon" aria-hidden="true">▧</span><span>Kartu situasi</span></a>
+                <a class="teacher-nav-link {% if kind == 'strategi' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'strategi' %}"><span class="teacher-nav-icon" aria-hidden="true">✦</span><span>Strategi</span></a>
+                <a class="teacher-nav-link {% if kind == 'jeda' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'jeda' %}"><span class="teacher-nav-icon" aria-hidden="true">◷</span><span>Langkah jeda</span></a>
+                <a class="teacher-nav-link {% if kind == 'pertanyaan' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'pertanyaan' %}"><span class="teacher-nav-icon" aria-hidden="true">?</span><span>Pertanyaan refleksi</span></a>
+                <a class="teacher-nav-link {% if kind == 'kontak-bk' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'kontak-bk' %}"><span class="teacher-nav-icon" aria-hidden="true">☎</span><span>Kontak BK</span></a>
+                <a class="teacher-nav-link {% if kind == 'rujukan-darurat' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'rujukan-darurat' %}"><span class="teacher-nav-icon" aria-hidden="true">＋</span><span>Rujukan bantuan</span></a>
+                <a class="teacher-nav-link {% if kind == 'halaman' %}is-active{% endif %}" href="{% url 'dashboard:content_list' 'halaman' %}"><span class="teacher-nav-icon" aria-hidden="true">▣</span><span>Halaman informasi</span></a>
+
+                <span class="teacher-nav-label">LAPORAN</span>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'teacher_summary' %}is-active{% endif %}" href="{% url 'dashboard:teacher_summary' %}"><span class="teacher-nav-icon" aria-hidden="true">▥</span><span>Ringkasan kelas</span></a>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'observation_list' or request.resolver_match.url_name == 'observation_new' %}is-active{% endif %}" href="{% url 'feedback:observation_list' %}"><span class="teacher-nav-icon" aria-hidden="true">☷</span><span>Observasi tugas</span></a>
+                <a class="teacher-nav-link {% if request.resolver_match.url_name == 'teacher_audit' %}is-active{% endif %}" href="{% url 'dashboard:teacher_audit' %}"><span class="teacher-nav-icon" aria-hidden="true">◴</span><span>Audit aktivitas</span></a>
+            </nav>
+            <div class="teacher-sidebar-bottom">
+                <a class="teacher-sidebar-public-link" href="{% url 'core:home' %}">Lihat website publik</a>
+                <div class="teacher-sidebar-user">
+                    <span class="teacher-avatar" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</span>
+                    <span class="teacher-user-text"><strong>{{ request.user.username }}</strong><small>Guru BK</small></span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="teacher-main-column">
+            <header class="teacher-topbar">
+                <div class="teacher-topbar-left">
+                    <button class="teacher-menu-toggle" type="button" data-sidebar-toggle aria-controls="teacher-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">☰</button>
+                    <img class="teacher-topbar-logo-mark" src="{% static 'images/diri-plus-symbol.webp' %}" alt="" aria-hidden="true" width="32" height="25"><div><span class="teacher-topbar-eyebrow">DASHBOARD</span><strong>Ruang kerja Guru BK</strong></div>
+                </div>
+                <div class="teacher-topbar-actions">
+                    <a class="teacher-help-link" href="{% url 'core:help' %}">Butuh bantuan?</a>
+                    <a class="teacher-profile-link{% if request.resolver_match.url_name == 'profile' %} is-active{% endif %}" href="{% url 'accounts:profile' %}"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>Profil</a>
+                    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="teacher-logout-button">Keluar</button></form>
+                </div>
+            </header>
+
+            <main id="main-content" class="teacher-main-content" tabindex="-1">
+                <div class="teacher-safety-banner" role="note"><strong>Catatan layanan:</strong> DIRI+ adalah media psikoedukasi, bukan alat diagnosis dan bukan layanan konseling darurat.</div>
+                <div class="teacher-messages" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="status">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup pesan"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% block content %}{% endblock %}
+                <footer class="teacher-dashboard-footer"><span class="teacher-footer-brand"><img src="{% static 'images/diri-plus-symbol.webp' %}" alt="" aria-hidden="true" width="22" height="17"> DIRI+ · Ruang Guru BK</span><span>Data siswa dibatasi sesuai kelas dan hak akses.</span></footer>
+            </main>
+        </div>
+    </div>
+    {% include "partials/help_button.html" %}
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}" defer></script>
+    <script src="{% static 'js/guru-dashboard.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

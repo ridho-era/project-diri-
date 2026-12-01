@@ -1,0 +1,31 @@
+{% extends "siswa/base.html" %}
+{% block title %}Ruang Siswa | DIRI+{% endblock %}
+{% block content %}
+<header class="role-welcome-header">
+    <div><span class="role-kicker">RUANG PRIBADIMU</span><h1>Halo, {{ request.user.username }}</h1><p>Kelas {{ profile.school_class.name }} · {{ profile.school_class.school_year }}. Ruang ini hanya untuk refleksi dan bantuan yang kamu pilih sendiri.</p></div>
+    <a class="btn btn-primary" href="{% url 'dashboard:journal_new' %}">＋ Tulis refleksi</a>
+</header>
+
+<section class="role-stat-grid" aria-label="Ringkasan aktivitas pribadi">
+    <article class="role-stat-card"><span class="role-stat-label">Jurnal tersimpan</span><strong>{{ journal_count }}</strong><small>Entri pribadi yang kamu buat</small><a href="{% url 'dashboard:journal_list' %}">Buka jurnal →</a></article>
+    <article class="role-stat-card"><span class="role-stat-label">Permintaan bantuan</span><strong>{{ request_count }}</strong><small>Permintaan yang kamu kirim</small><a href="{% url 'dashboard:help_list' %}">Lihat permintaan →</a></article>
+</section>
+
+<section class="role-section-heading"><div><h2>Akses cepat</h2><p>Pilih kegiatan yang ingin kamu lakukan.</p></div></section>
+<div class="role-shortcut-grid">
+    <a class="role-shortcut-card" href="{% url 'dashboard:journal_new' %}"><span class="role-shortcut-icon">＋</span><strong>Tulis refleksi baru</strong><small>Catat situasi, emosi, kebutuhan, atau hal yang ingin kamu pahami.</small></a>
+    <a class="role-shortcut-card" href="{% url 'dashboard:journal_list' %}"><span class="role-shortcut-icon">▤</span><strong>Jurnal saya</strong><small>Lihat, ubah, ekspor, atau atur berbagi jurnal yang kamu buat.</small></a>
+    <a class="role-shortcut-card" href="{% url 'dashboard:help_new' %}"><span class="role-shortcut-icon">♡</span><strong>Minta bantuan</strong><small>Kirim permintaan secara sukarela kepada Guru BK kelasmu.</small></a>
+    <a class="role-shortcut-card" href="{% url 'dashboard:student_profile' %}"><span class="role-shortcut-icon">♙</span><strong>Profil saya</strong><small>Kelola alias dan keamanan akunmu.</small></a>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-lg-7"><section class="role-panel h-100"><div class="role-section-heading mt-0"><div><h2>Jurnal terbaru</h2><p>Hanya kamu yang dapat melihat daftar ini.</p></div><a class="small fw-bold text-decoration-none" href="{% url 'dashboard:journal_list' %}">Lihat semua</a></div>
+        {% for entry in recent_journals %}<article class="role-recent-item"><div><strong>{{ entry.entry_date }}</strong><small>{% if entry.emotion %}{{ entry.emotion.name }} · {% endif %}{% if entry.shared_with_teacher %}Dibagikan kepada Guru BK{% else %}Pribadi{% endif %}</small></div><a href="{% url 'dashboard:journal_detail' entry.pk %}">Buka</a></article>{% empty %}<div class="role-empty-state"><strong>Belum ada jurnal</strong><span>Kamu bisa mulai menulis ketika sudah siap. Tidak ada yang tersimpan sebelum kamu menekan tombol simpan.</span></div>{% endfor %}
+    </section></div>
+    <div class="col-lg-5"><section class="role-panel h-100"><div class="role-section-heading mt-0"><div><h2>Permintaan bantuan</h2><p>Status permintaan yang kamu kirim.</p></div><a class="small fw-bold text-decoration-none" href="{% url 'dashboard:help_list' %}">Lihat semua</a></div>
+        {% for item in recent_requests %}<article class="role-recent-item"><div><strong>Permintaan #{{ item.pk }}</strong><small>{{ item.get_status_display }} · {{ item.created_at|date:"d M Y" }}</small></div><a href="{% url 'dashboard:help_list' %}">Lihat</a></article>{% empty %}<div class="role-empty-state"><strong>Belum ada permintaan</strong><span>Kamu dapat menghubungi Guru BK ketika membutuhkan dukungan.</span></div>{% endfor %}
+    </section></div>
+</div>
+<section class="role-callout mt-3"><strong>Privasi jurnal.</strong> Jurnal bersifat pribadi secara bawaan. Guru BK kelasmu hanya dapat membaca entri yang kamu bagikan sendiri, dan kamu dapat mencabut akses kapan saja. Admin tidak dapat membaca isi jurnal.</section>
+{% endblock %}

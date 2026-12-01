@@ -1,0 +1,9 @@
+{% extends "guru/base.html" %}
+{% block title %}{{ page_title }} | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-page-heading">
+    <div><span class="teacher-kicker">PENGELOLAAN GURU BK</span><h1>{{ page_title }}</h1><p>Isi informasi dengan cermat, lalu simpan perubahan.</p></div>
+    {% if back_url %}{% if back_kind %}<a class="btn btn-outline-secondary" href="{% url back_url kind=back_kind %}">Kembali ke daftar</a>{% else %}<a class="btn btn-outline-secondary" href="{% url back_url %}">Kembali ke daftar</a>{% endif %}{% endif %}
+</header>
+<section class="teacher-panel teacher-form-panel"><form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<div class="teacher-form-actions"><button type="submit" class="btn btn-primary">Simpan</button>{% if back_url %}{% if back_kind %}<a class="btn btn-outline-secondary" href="{% url back_url kind=back_kind %}">Batal</a>{% else %}<a class="btn btn-outline-secondary" href="{% url back_url %}">Batal</a>{% endif %}{% endif %}</div></form></section>
+{% endblock %}

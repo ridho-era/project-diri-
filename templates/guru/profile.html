@@ -1,0 +1,56 @@
+{% extends "guru/base.html" %}
+{% block title %}Profil Guru BK | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-page-heading">
+    <div>
+        <span class="teacher-kicker">PENGATURAN AKUN</span>
+        <h1>Profil Guru BK</h1>
+        <p>Kelola alias yang digunakan untuk masuk ke ruang kerja DIRI+.</p>
+    </div>
+    <a class="btn btn-outline-secondary" href="{% url 'dashboard:teacher_home' %}">Kembali ke ringkasan</a>
+</header>
+
+<section class="teacher-panel teacher-form-panel teacher-profile-panel">
+    <div class="teacher-panel-heading">
+        <div>
+            <h2>Informasi akun</h2>
+            <p>Perbarui alias akun. DIRI+ tidak meminta nama lengkap, NISN, alamat, atau surel.</p>
+        </div>
+    </div>
+
+    <div class="teacher-profile-identity">
+        <span class="teacher-profile-avatar" aria-hidden="true">{{ request.user.username|slice:":1"|upper }}</span>
+        <div>
+            <strong>{{ request.user.username }}</strong>
+            <small>Guru BK · Akun aktif</small>
+        </div>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            </div>
+        {% endfor %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="teacher-form-actions">
+            <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+            <a class="btn btn-outline-secondary" href="{% url 'dashboard:teacher_home' %}">Batal</a>
+        </div>
+    </form>
+
+    <div class="teacher-profile-security">
+        <div>
+            <h2>Keamanan akun</h2>
+            <p>Gunakan password yang kuat dan jangan membagikannya kepada orang lain.</p>
+        </div>
+        <a class="btn btn-outline-primary" href="{% url 'accounts:password_change' %}">Ganti password</a>
+    </div>
+</section>
+{% endblock %}

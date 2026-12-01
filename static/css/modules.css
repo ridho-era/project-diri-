@@ -1,0 +1,692 @@
+/* =====================================================
+   MODULE CARD
+   ===================================================== */
+
+.module-card {
+    padding: 1.5rem;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #CBDCD4;
+
+    border-radius: 1rem;
+
+    box-shadow: 0 8px 24px rgba(24, 52, 46, 0.07);
+}
+
+.module-card h2 {
+    margin-bottom: 1rem;
+
+    font-size: 1.35rem;
+}
+
+.module-category {
+    display: inline-block;
+
+    margin-bottom: 1rem;
+
+    padding: 0.3rem 0.75rem;
+
+    border-radius: 99px;
+
+    background-color: #E5F1EC;
+
+    color: #103F39;
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   MODULE NAVIGATION
+   ===================================================== */
+
+.module-navigation {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+}
+
+.module-navigation-right {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+}
+
+
+/* =====================================================
+   SITUATION CARD
+   ===================================================== */
+
+.situation-main-card {
+    max-width: 850px;
+
+    margin: 0 auto;
+}
+
+.situation-description {
+    font-size: 1.1rem;
+
+    line-height: 1.9;
+}
+
+.emotion-choice-list {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 0.75rem;
+
+    margin-top: 1.25rem;
+}
+
+.emotion-choice {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.85rem;
+
+    min-height: 56px;
+
+    padding: 0.85rem 1rem;
+
+    background-color: #F6FAF8;
+
+    border: 1px solid #CBDCD4;
+
+    border-radius: 0.75rem;
+
+    cursor: pointer;
+}
+
+.emotion-choice:hover {
+    background-color: #E5F1EC;
+}
+
+.emotion-choice input {
+    width: 22px;
+
+    height: 22px;
+
+    flex-shrink: 0;
+
+    accent-color: #14584F;
+}
+
+.emotion-choice span {
+    color: #18342E;
+
+    font-weight: 600;
+}
+
+.educational-feedback {
+    margin-top: 1.5rem;
+
+    padding: 1.25rem;
+
+    background-color: #E5F1EC;
+
+    border-left: 5px solid #14584F;
+
+    border-radius: 0.75rem;
+}
+
+.educational-feedback h3 {
+    font-size: 1.15rem;
+}
+
+.educational-feedback p {
+    margin-bottom: 0;
+
+    color: #18342E;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   SAFETY AND PRIVACY
+   ===================================================== */
+
+.safety-note {
+    padding: 1.25rem;
+
+    background-color: #FFF4D9;
+
+    border: 1px solid #D8BD7A;
+
+    border-left: 5px solid #704A00;
+
+    border-radius: 0.75rem;
+}
+
+.safety-note h2 {
+    font-size: 1.15rem;
+
+    color: #543B0A;
+}
+
+.safety-note p {
+    color: #543B0A;
+
+    line-height: 1.8;
+}
+
+.privacy-warning {
+    padding: 1.35rem;
+
+    background-color: #E5F1EC;
+
+    border: 2px solid #14584F;
+
+    border-radius: 0.85rem;
+}
+
+.privacy-warning h2 {
+    font-size: 1.25rem;
+}
+
+.privacy-warning p {
+    color: #18342E;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   MODULE PROGRESS
+   ===================================================== */
+
+.module-progress-header {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 0.5rem;
+
+    margin-bottom: 0.75rem;
+
+    color: #18342E;
+
+    font-weight: 700;
+}
+
+.module-progress-track {
+    height: 10px;
+
+    overflow: hidden;
+
+    margin-bottom: 2rem;
+
+    background-color: #E5F0EB;
+
+    border-radius: 99px;
+}
+
+.module-progress-bar {
+    width: 25%;
+
+    height: 100%;
+
+    background-color: #14584F;
+
+    border-radius: 99px;
+
+    transition: width 0.2s ease;
+}
+
+.sr-status {
+    min-height: 1.5rem;
+
+    margin-top: 1rem;
+
+    color: #4B625B;
+
+    font-size: 0.95rem;
+}
+
+
+/* =====================================================
+   PAUSE MODULE
+   ===================================================== */
+
+.pause-step {
+    min-height: 180px;
+
+    padding-bottom: 1rem;
+}
+
+.pause-step[hidden] {
+    display: none !important;
+}
+
+.pause-step h2 {
+    font-size: 1.5rem;
+}
+
+.pause-step p {
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   BREATHING GUIDE
+   ===================================================== */
+
+.breathing-card {
+    text-align: center;
+}
+
+.breathing-visual {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 210px;
+
+    margin: 1rem 0;
+}
+
+.breathing-circle {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 150px;
+
+    height: 150px;
+
+    background-color: #E5F1EC;
+
+    border: 4px solid #14584F;
+
+    border-radius: 50%;
+
+    color: #103F39;
+
+    font-weight: 800;
+
+    transform: scale(0.9);
+}
+
+.breathing-circle.is-breathing {
+    animation: breathing-cycle 8s ease-in-out infinite;
+}
+
+@keyframes breathing-cycle {
+    0% {
+        transform: scale(0.88);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(0.88);
+    }
+}
+
+.breathing-instruction {
+    min-height: 2rem;
+
+    color: #103F39;
+
+    font-size: 1.1rem;
+
+    font-weight: 700;
+}
+
+.breathing-count {
+    color: #4B625B;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   REFLECTION MODULE
+   ===================================================== */
+
+.reflection-step[hidden] {
+    display: none !important;
+}
+
+.reflection-step {
+    min-height: 300px;
+}
+
+.reflection-step h2 {
+    margin-bottom: 0.65rem;
+
+    font-size: 1.5rem;
+}
+
+.reflection-field {
+    margin-top: 1.5rem;
+}
+
+.reflection-field label {
+    display: block;
+
+    margin-bottom: 0.6rem;
+
+    color: #18342E;
+
+    font-weight: 700;
+}
+
+.reflection-textarea {
+    min-height: 120px;
+
+    padding: 0.85rem;
+
+    border: 1px solid #8BA89A;
+
+    border-radius: 0.65rem;
+
+    color: #18342E;
+
+    font-size: 1rem;
+
+    line-height: 1.7;
+}
+
+.reflection-textarea:focus {
+    border-color: #14584F;
+
+    box-shadow: 0 0 0 0.2rem rgba(20, 88, 79, 0.15);
+}
+
+.field-hint {
+    color: #4B625B;
+
+    font-size: 0.9rem;
+}
+
+
+/* =====================================================
+   STRATEGY
+   ===================================================== */
+
+.strategy-choice-list {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 0.75rem;
+}
+
+.strategy-choice {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 0.85rem;
+
+    padding: 1rem;
+
+    background-color: #F6FAF8;
+
+    border: 1px solid #CBDCD4;
+
+    border-radius: 0.75rem;
+
+    cursor: pointer;
+}
+
+.strategy-choice:hover {
+    background-color: #E5F1EC;
+}
+
+.strategy-choice input {
+    width: 22px;
+
+    height: 22px;
+
+    margin-top: 0.2rem;
+
+    flex-shrink: 0;
+
+    accent-color: #14584F;
+}
+
+.strategy-choice-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.35rem;
+}
+
+.strategy-choice-content strong {
+    color: #18342E;
+
+    font-size: 1rem;
+}
+
+.strategy-choice-content small {
+    color: #4B625B;
+
+    font-size: 0.95rem;
+
+    line-height: 1.6;
+}
+
+.strategy-step-list {
+    display: grid;
+
+    gap: 0.75rem;
+
+    margin-top: 1rem;
+}
+
+.strategy-step-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.85rem;
+
+    min-height: 52px;
+
+    padding: 0.85rem;
+
+    background-color: #F6FAF8;
+
+    border: 1px solid #CBDCD4;
+
+    border-radius: 0.75rem;
+
+    cursor: pointer;
+}
+
+.strategy-step-option input {
+    width: 22px;
+
+    height: 22px;
+
+    accent-color: #14584F;
+}
+
+.strategy-summary {
+    border: 2px solid #14584F;
+}
+
+.selected-step-box {
+    margin: 1.25rem 0;
+
+    padding: 1.25rem;
+
+    background-color: #E5F1EC;
+
+    border-radius: 0.75rem;
+}
+
+.selected-step-box h3 {
+    font-size: 1.1rem;
+}
+
+.selected-step-box p {
+    margin: 0;
+
+    color: #18342E;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   PRINT MODE
+   ===================================================== */
+
+.print-area {
+    padding: 1.5rem;
+
+    background-color: #FFFFFF;
+
+    color: #000000;
+}
+
+.print-area h1,
+.print-area h2,
+.print-area h3,
+.print-area p {
+    color: #000000;
+}
+
+@media print {
+
+    body.print-mode * {
+        visibility: hidden !important;
+    }
+
+    body.print-mode .print-area,
+    body.print-mode .print-area * {
+        visibility: visible !important;
+    }
+
+    body.print-mode .print-area {
+        display: block !important;
+
+        position: absolute;
+
+        top: 0;
+
+        left: 0;
+
+        width: 100%;
+
+        padding: 0;
+
+        background: #FFFFFF;
+
+        border: 0;
+
+        box-shadow: none;
+    }
+
+    body.print-mode .print-area h1 {
+        margin-bottom: 1.5rem;
+
+        font-size: 24pt;
+    }
+
+    body.print-mode .print-area p {
+        line-height: 1.6;
+    }
+
+    body.print-mode {
+        background: #FFFFFF;
+    }
+
+    @page {
+        margin: 18mm;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (min-width: 576px) {
+
+    .emotion-choice-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .module-card {
+        padding: 1.2rem;
+    }
+
+    .module-navigation {
+        align-items: stretch;
+    }
+
+    .module-navigation > div {
+        width: 100%;
+    }
+
+    .module-navigation-right {
+        justify-content: flex-end;
+    }
+
+    .module-navigation .btn {
+        flex: 1;
+    }
+
+    .breathing-circle {
+        width: 135px;
+
+        height: 135px;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .module-progress-bar,
+    .emotion-card,
+    .breathing-circle {
+        animation: none !important;
+
+        transition: none !important;
+    }
+
+    .breathing-circle.is-breathing {
+        transform: none;
+    }
+
+}

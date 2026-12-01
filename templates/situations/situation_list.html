@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Kartu Situasi | DIRI+
+{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+
+    <span class="section-eyebrow">
+        AKTIVITAS PENGENALAN EMOSI
+    </span>
+
+    <h1>Kartu Situasi</h1>
+
+    <p>
+        Baca situasi sehari-hari berikut dan perhatikan
+        perasaan yang mungkin muncul.
+    </p>
+
+    <p>
+        Tidak ada jawaban tunggal yang benar.
+        Pengalaman setiap orang dapat berbeda.
+    </p>
+
+</header>
+
+
+<section class="row g-3">
+
+    {% for situation in situations %}
+
+        <div class="col-12 col-md-6">
+
+            <article class="module-card h-100">
+
+                <span class="module-category">
+                    {{ situation.get_category_display }}
+                </span>
+
+                <h2>
+                    {{ situation.title }}
+                </h2>
+
+                <p>
+                    {{ situation.description }}
+                </p>
+
+                <a
+                    href="{% url 'situations:detail' situation.pk %}"
+                    class="btn btn-primary mt-auto"
+                >
+                    Baca situasi
+                </a>
+
+            </article>
+
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+
+            <div class="empty-state">
+
+                <h2>Belum ada situasi tersedia</h2>
+
+                <p>
+                    Kartu situasi akan muncul setelah
+                    pengelola mempublikasikannya.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</section>
+
+
+<section class="info-note mt-4">
+
+    <h2>Ingat</h2>
+
+    <p>
+        Satu situasi dapat menimbulkan perasaan
+        yang berbeda pada setiap orang.
+        Kamu boleh memilih lebih dari satu emosi
+        atau memilih emosi lain.
+    </p>
+
+</section>
+
+{% endblock %}

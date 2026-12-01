@@ -1,0 +1,81 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123f38">
+    <meta name="description" content="Panel administrasi sistem DIRI+.">
+    <title>{% block title %}Panel Admin | DIRI+{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/diri-plus-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modules.css' %}">
+    <link rel="stylesheet" href="{% static 'css/role-dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="role-dashboard-body admin-dashboard-body">
+<a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+<div class="role-layout">
+    <div class="role-sidebar-overlay" data-role-sidebar-close hidden></div>
+    <aside class="role-sidebar" id="role-sidebar" aria-label="Navigasi Admin">
+        <div class="role-brand-wrap">
+            <a class="role-brand" href="{% url 'dashboard:admin_home' %}" aria-label="DIRI+ Panel Admin"><img src="{% static 'images/diri-plus-logo-horizontal-light.webp' %}" alt="DIRI+" width="220" height="63"></a>
+            <span class="role-brand-subtitle">PANEL ADMINISTRASI</span>
+            <button class="role-sidebar-close" type="button" data-role-sidebar-close aria-label="Tutup menu">×</button>
+        </div>
+        <nav class="role-side-nav">
+            <span class="role-nav-label">RINGKASAN</span>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'admin_home' %}is-active{% endif %}" href="{% url 'dashboard:admin_home' %}"><span class="role-nav-icon">⌂</span><span>Dashboard</span></a>
+
+            <span class="role-nav-label">PENGELOLAAN PENGGUNA</span>
+            <a class="role-nav-link {% if 'admin_teacher_' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'dashboard:admin_teacher_list' %}"><span class="role-nav-icon">♙</span><span>Akun Guru BK</span></a>
+            <a class="role-nav-link {% if 'admin_student_' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'dashboard:admin_student_list' %}"><span class="role-nav-icon">♧</span><span>Akun Siswa</span></a>
+            <a class="role-nav-link {% if 'admin_class_' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'dashboard:admin_class_list' %}"><span class="role-nav-icon">▦</span><span>Semua Kelas</span></a>
+
+            <span class="role-nav-label">KONTEN EDUKASI</span>
+            <a class="role-nav-link {% if kind == 'emosi' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'emosi' %}"><span class="role-nav-icon">◉</span><span>Kenali Emosi</span></a>
+            <a class="role-nav-link {% if kind == 'situasi' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'situasi' %}"><span class="role-nav-icon">▧</span><span>Kartu Situasi</span></a>
+            <a class="role-nav-link {% if kind == 'strategi' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'strategi' %}"><span class="role-nav-icon">✦</span><span>Strategi</span></a>
+            <a class="role-nav-link {% if kind == 'jeda' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'jeda' %}"><span class="role-nav-icon">◷</span><span>Langkah Jeda</span></a>
+            <a class="role-nav-link {% if kind == 'pertanyaan' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'pertanyaan' %}"><span class="role-nav-icon">?</span><span>Pertanyaan Refleksi</span></a>
+            <a class="role-nav-link {% if kind == 'kontak-bk' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'kontak-bk' %}"><span class="role-nav-icon">☎</span><span>Kontak BK</span></a>
+            <a class="role-nav-link {% if kind == 'rujukan-darurat' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'rujukan-darurat' %}"><span class="role-nav-icon">＋</span><span>Rujukan Bantuan</span></a>
+            <a class="role-nav-link {% if kind == 'halaman' %}is-active{% endif %}" href="{% url 'dashboard:admin_content_list' 'halaman' %}"><span class="role-nav-icon">▣</span><span>Halaman Informasi</span></a>
+
+            <span class="role-nav-label">SISTEM & EVALUASI</span>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'admin_settings' %}is-active{% endif %}" href="{% url 'dashboard:admin_settings' %}"><span class="role-nav-icon">⚙</span><span>Pengaturan Situs</span></a>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'admin_audit' %}is-active{% endif %}" href="{% url 'dashboard:admin_audit' %}"><span class="role-nav-icon">◴</span><span>Log Audit</span></a>
+            <a class="role-nav-link {% if 'admin_feedback' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'dashboard:admin_feedback' %}"><span class="role-nav-icon">♡</span><span>Umpan Balik</span></a>
+            <a class="role-nav-link {% if 'admin_observation' in request.resolver_match.url_name or request.resolver_match.url_name == 'admin_observations' %}is-active{% endif %}" href="{% url 'dashboard:admin_observations' %}"><span class="role-nav-icon">☷</span><span>Observasi Tugas</span></a>
+        </nav>
+        <div class="role-sidebar-bottom">
+            <a class="role-public-link" href="{% url 'core:home' %}">Lihat website publik</a>
+            <div class="role-sidebar-user"><span class="role-avatar">{{ request.user.username|slice:":1"|upper }}</span><span class="role-user-text"><strong>{{ request.user.username }}</strong><small>Administrator</small></span></div>
+        </div>
+    </aside>
+
+    <div class="role-main-column">
+        <header class="role-topbar">
+            <div class="role-topbar-left">
+                <button class="role-menu-toggle" type="button" data-role-sidebar-toggle aria-controls="role-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">☰</button>
+                <img class="role-topbar-logo-mark" src="{% static 'images/diri-plus-symbol.webp' %}" alt="" aria-hidden="true" width="30" height="23"><div><span class="role-topbar-eyebrow">DIRI+ / ADMIN</span><strong>Panel Administrasi</strong></div>
+            </div>
+            <div class="role-topbar-actions">
+                <a class="role-profile-link {% if request.resolver_match.url_name == 'profile' %}is-active{% endif %}" href="{% url 'accounts:profile' %}">Profil</a>
+                <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="role-logout-button">Keluar</button></form>
+            </div>
+        </header>
+        <main id="main-content" class="role-main-content" tabindex="-1">
+            <div class="role-safety-banner" role="note"><strong>Catatan privasi:</strong> Panel Admin mengelola akun dan konfigurasi. Admin tidak dapat membaca isi jurnal pribadi maupun catatan tindak lanjut Guru BK.</div>
+            <div class="role-messages" aria-live="polite">{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="status">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup pesan"></button></div>{% endfor %}</div>
+            {% block content %}{% endblock %}
+            <footer class="role-dashboard-footer"><span class="role-footer-brand"><img src="{% static 'images/diri-plus-symbol.webp' %}" alt="" aria-hidden="true" width="22" height="17"> DIRI+ · Panel Administrasi</span><span>Akses data dibatasi sesuai fungsi administrator.</span></footer>
+        </main>
+    </div>
+</div>
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'js/role-dashboard.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

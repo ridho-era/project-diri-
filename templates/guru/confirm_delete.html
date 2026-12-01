@@ -1,0 +1,13 @@
+{% extends "guru/base.html" %}
+{% block title %}{{ page_title }} | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-page-heading"><div><span class="teacher-kicker">KONFIRMASI TINDAKAN</span><h1>{{ page_title }}</h1><p>Periksa kembali objek yang akan diproses.</p></div></header>
+<section class="teacher-panel teacher-confirm-panel">
+    <div class="teacher-confirm-icon" aria-hidden="true">!</div>
+    <p>{{ warning }}</p><p class="teacher-confirm-object"><strong>{{ object }}</strong></p>
+    <form method="post">{% csrf_token %}
+        {% if not delete_blocked %}<button class="btn btn-danger" type="submit">{{ confirm_label|default:"Ya, lanjutkan" }}</button>{% else %}<button class="btn btn-secondary" type="button" disabled>Penghapusan tidak tersedia</button>{% endif %}
+        <a class="btn btn-outline-secondary" href="javascript:history.back()">Batal</a>
+    </form>
+</section>
+{% endblock %}

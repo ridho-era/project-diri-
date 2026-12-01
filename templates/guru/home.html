@@ -1,0 +1,39 @@
+{% extends "guru/base.html" %}
+{% block title %}Ringkasan Guru BK | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-welcome-header">
+    <div><span class="teacher-kicker">RUANG GURU BK</span><h1>Selamat datang, {{ request.user.username }}</h1><p>Kelola kelas, materi edukasi, dan permintaan bantuan siswa dari satu tempat.</p></div>
+    <a class="btn btn-primary" href="{% url 'dashboard:teacher_class_new' %}">+ Tambah kelas</a>
+</header>
+<div class="teacher-stat-grid">
+    <article class="teacher-stat-card"><span class="teacher-stat-icon" aria-hidden="true">▦</span><span class="teacher-stat-label">Kelas dikelola</span><strong>{{ class_count }}</strong><a href="{% url 'dashboard:teacher_class_list' %}">Lihat kelas <span aria-hidden="true">→</span></a></article>
+    <article class="teacher-stat-card"><span class="teacher-stat-icon" aria-hidden="true">♙</span><span class="teacher-stat-label">Siswa aktif</span><strong>{{ student_count }}</strong><a href="{% url 'dashboard:teacher_student_list' %}">Lihat siswa <span aria-hidden="true">→</span></a></article>
+    <article class="teacher-stat-card teacher-stat-card-highlight"><span class="teacher-stat-icon" aria-hidden="true">♡</span><span class="teacher-stat-label">Permintaan bantuan baru</span><strong>{{ pending_count }}</strong><a href="{% url 'dashboard:teacher_help_list' %}">Periksa permintaan <span aria-hidden="true">→</span></a></article>
+</div>
+<section class="teacher-section-block">
+    <div class="teacher-section-heading"><div><h2>Akses cepat</h2><p>Pekerjaan yang paling sering digunakan.</p></div></div>
+    <div class="teacher-quick-grid">
+        <a class="teacher-quick-card" href="{% url 'dashboard:teacher_class_list' %}"><span aria-hidden="true">▦</span><strong>Kelola kelas</strong><small>Buat kelas dan kode gabung</small></a>
+        <a class="teacher-quick-card" href="{% url 'dashboard:teacher_student_list' %}"><span aria-hidden="true">♙</span><strong>Data siswa</strong><small>Atur akun siswa dalam kelasmu</small></a>
+        <a class="teacher-quick-card" href="{% url 'dashboard:teacher_shared_journal_list' %}"><span aria-hidden="true">▤</span><strong>Jurnal dibagikan</strong><small>Baca entri yang dibagikan siswa</small></a>
+        <a class="teacher-quick-card" href="{% url 'dashboard:teacher_help_list' %}"><span aria-hidden="true">♡</span><strong>Permintaan bantuan</strong><small>Lihat dan tindak lanjuti permintaan</small></a>
+    </div>
+</section>
+<section class="teacher-section-block">
+    <div class="teacher-section-heading"><div><h2>Pengelolaan konten</h2><p>Atur materi yang ditampilkan pada halaman publik DIRI+.</p></div></div>
+    <div class="teacher-content-grid">
+        <a href="{% url 'dashboard:content_list' 'emosi' %}">Kenali emosi <span>→</span></a>
+        <a href="{% url 'dashboard:content_list' 'situasi' %}">Kartu situasi <span>→</span></a>
+        <a href="{% url 'dashboard:content_list' 'strategi' %}">Strategi <span>→</span></a>
+        <a href="{% url 'dashboard:content_list' 'jeda' %}">Langkah jeda <span>→</span></a>
+        <a href="{% url 'dashboard:content_list' 'pertanyaan' %}">Pertanyaan refleksi <span>→</span></a>
+        <a href="{% url 'dashboard:content_list' 'kontak-bk' %}">Kontak BK <span>→</span></a>
+        <a href="{% url 'dashboard:content_list' 'rujukan-darurat' %}">Rujukan bantuan <span>→</span></a>
+        <a href="{% url 'dashboard:content_list' 'halaman' %}">Halaman informasi <span>→</span></a>
+    </div>
+</section>
+<section class="teacher-panel teacher-visits-panel">
+    <div class="teacher-panel-heading"><div><h2>Statistik kunjungan halaman</h2><p>Angka agregat harian. Sistem tidak menyimpan alamat IP atau identitas pengunjung.</p></div></div>
+    <div class="table-responsive"><table class="table teacher-table align-middle"><thead><tr><th>Tanggal</th><th>Halaman</th><th class="text-end">Kunjungan</th></tr></thead><tbody>{% for stat in page_stats %}<tr><td>{{ stat.date|date:"d M Y" }}</td><td>{{ stat.page_slug }}</td><td class="text-end">{{ stat.visits }}</td></tr>{% empty %}<tr><td colspan="3">Belum ada statistik kunjungan.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% endblock %}

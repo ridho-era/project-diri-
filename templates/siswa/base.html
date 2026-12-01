@@ -1,0 +1,67 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14584f">
+    <meta name="description" content="Ruang pribadi siswa DIRI+ untuk refleksi diri dan permintaan bantuan.">
+    <title>{% block title %}Ruang Siswa | DIRI+{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/diri-plus-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modules.css' %}">
+    <link rel="stylesheet" href="{% static 'css/role-dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="role-dashboard-body student-dashboard-body">
+<a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+<div class="role-layout">
+    <div class="role-sidebar-overlay" data-role-sidebar-close hidden></div>
+    <aside class="role-sidebar" id="role-sidebar" aria-label="Navigasi siswa">
+        <div class="role-brand-wrap">
+            <a class="role-brand" href="{% url 'dashboard:student_home' %}" aria-label="DIRI+ Ruang Siswa"><img src="{% static 'images/diri-plus-logo-horizontal-light.webp' %}" alt="DIRI+" width="220" height="63"></a>
+            <span class="role-brand-subtitle">RUANG PRIBADIMU</span>
+            <button class="role-sidebar-close" type="button" data-role-sidebar-close aria-label="Tutup menu">×</button>
+        </div>
+        <nav class="role-side-nav">
+            <span class="role-nav-label">RUANG PRIBADI</span>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'student_home' %}is-active{% endif %}" href="{% url 'dashboard:student_home' %}"><span class="role-nav-icon">⌂</span><span>Beranda</span></a>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'journal_list' or request.resolver_match.url_name == 'journal_detail' or request.resolver_match.url_name == 'journal_update' or request.resolver_match.url_name == 'journal_delete' or request.resolver_match.url_name == 'journal_export' %}is-active{% endif %}" href="{% url 'dashboard:journal_list' %}"><span class="role-nav-icon">▤</span><span>Jurnal Saya</span></a>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'journal_new' %}is-active{% endif %}" href="{% url 'dashboard:journal_new' %}"><span class="role-nav-icon">＋</span><span>Tulis Refleksi</span></a>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'help_list' or request.resolver_match.url_name == 'help_new' or request.resolver_match.url_name == 'help_update' or request.resolver_match.url_name == 'help_delete' %}is-active{% endif %}" href="{% url 'dashboard:help_list' %}"><span class="role-nav-icon">♡</span><span>Permintaan Bantuan</span></a>
+            <span class="role-nav-label">AKUN</span>
+            <a class="role-nav-link {% if request.resolver_match.url_name == 'student_profile' or request.resolver_match.url_name == 'student_delete_account' or request.resolver_match.url_name == 'profile' %}is-active{% endif %}" href="{% url 'dashboard:student_profile' %}"><span class="role-nav-icon">♙</span><span>Profil Saya</span></a>
+        </nav>
+        <div class="role-sidebar-bottom">
+            <a class="role-public-link" href="{% url 'core:home' %}">Buka materi publik</a>
+            <div class="role-sidebar-user"><span class="role-avatar">{{ request.user.username|slice:":1"|upper }}</span><span class="role-user-text"><strong>{{ request.user.username }}</strong><small>Siswa</small></span></div>
+        </div>
+    </aside>
+
+    <div class="role-main-column">
+        <header class="role-topbar">
+            <div class="role-topbar-left">
+                <button class="role-menu-toggle" type="button" data-role-sidebar-toggle aria-controls="role-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">☰</button>
+                <img class="role-topbar-logo-mark" src="{% static 'images/diri-plus-symbol.webp' %}" alt="" aria-hidden="true" width="30" height="23"><div><span class="role-topbar-eyebrow">DIRI+ / RUANG SISWA</span><strong>Ruang pribadimu</strong></div>
+            </div>
+            <div class="role-topbar-actions">
+                <a class="role-help-link" href="{% url 'core:help' %}">Hubungi Guru BK</a>
+                <a class="role-profile-link {% if request.resolver_match.url_name == 'student_profile' or request.resolver_match.url_name == 'profile' %}is-active{% endif %}" href="{% url 'dashboard:student_profile' %}">Profil</a>
+                <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="role-logout-button">Keluar</button></form>
+            </div>
+        </header>
+        <main id="main-content" class="role-main-content" tabindex="-1">
+            <div class="role-safety-banner" role="note"><strong>Perlu diketahui:</strong> DIRI+ adalah media psikoedukasi, bukan alat diagnosis dan bukan layanan konseling darurat.</div>
+            <div class="role-messages" aria-live="polite">{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="status">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup pesan"></button></div>{% endfor %}</div>
+            {% block content %}{% endblock %}
+            <footer class="role-dashboard-footer"><span class="role-footer-brand"><img src="{% static 'images/diri-plus-symbol.webp' %}" alt="" aria-hidden="true" width="22" height="17"> DIRI+ · Ruang pribadimu</span><span>Jurnal hanya dapat dilihat olehmu, kecuali kamu membagikannya kepada Guru BK.</span></footer>
+        </main>
+    </div>
+</div>
+{% include "partials/help_button.html" %}
+<script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'js/role-dashboard.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

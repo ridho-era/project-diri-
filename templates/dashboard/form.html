@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | DIRI+{% endblock %}
+{% block content %}
+<header class="page-header"><span class="section-eyebrow">PENGELOLAAN DIRI+</span><h1>{{ page_title }}</h1></header>
+<section class="module-card form-card"><form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<div class="d-flex flex-wrap gap-2"><button type="submit" class="btn btn-primary">Simpan</button>{% if back_kind %}<a class="btn btn-outline-secondary" href="{% url back_url kind=back_kind %}">Kembali</a>{% elif back_url %}<a class="btn btn-outline-secondary" href="{% url back_url %}">Kembali</a>{% endif %}</div></form></section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Akun siswa | DIRI+{% endblock %}
+{% block content %}
+<section class="auth-closed-page" aria-labelledby="closed-title">
+    <div class="module-card auth-closed-card">
+        <span class="section-eyebrow">AKUN SISWA DIRI+</span>
+        <h1 id="closed-title">Akun disediakan oleh sekolah</h1>
+        <p>Pendaftaran mandiri siswa tidak tersedia. Admin sekolah membuat akun dan memberikan alias serta password awal kepada siswa.</p>
+        <p>Jika kamu belum menerima akun, silakan hubungi Admin sekolah. Jika sudah memiliki akun, kamu dapat langsung masuk.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            <a class="btn btn-primary" href="{% url 'accounts:login' %}">Masuk ke DIRI+</a>
+            <a class="btn btn-outline-primary" href="{% url 'core:help' %}">Hubungi Guru BK</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "siswa/base.html" %}
+{% load static %}
+{% block title %}Detail jurnal | DIRI+{% endblock %}
+{% block content %}
+<header class="page-header"><h1>Jurnal {{ entry.entry_date }}</h1><p>Dibuat {{ entry.created_at|date:"d M Y H:i" }} · Diubah pada {{ entry.updated_at|date:"d M Y H:i" }}</p></header>
+<section class="module-card"><p><strong>Situasi:</strong> {{ entry.situation|default:"—"|linebreaksbr }}</p><p><strong>Emosi:</strong> {{ entry.emotion|default:"—" }}</p><p><strong>Intensitas:</strong> {{ entry.intensity|default:"—" }}</p><p><strong>Kebutuhan:</strong> {{ entry.need|default:"—"|linebreaksbr }}</p><p><strong>Strategi:</strong> {{ entry.chosen_strategy|default:"—" }}</p><p><strong>Catatan:</strong></p><div>{{ entry.note|default:"—"|linebreaksbr }}</div><hr><form method="post" action="{% url 'dashboard:journal_share' entry.pk %}">{% csrf_token %}<input type="hidden" name="shared" value="{% if entry.shared_with_teacher %}0{% else %}1{% endif %}"><button class="btn btn-outline-primary" type="submit">{% if entry.shared_with_teacher %}Cabut akses Guru BK{% else %}Bagikan ke Guru BK{% endif %}</button></form><p class="small mt-2">{% if entry.shared_with_teacher %}Guru BK kelasmu dapat membaca entri ini. Kamu dapat mencabut akses kapan saja.{% else %}Hanya kamu yang dapat membaca entri ini. Berbagi dalam keadaan mati secara bawaan.{% endif %}</p></section>
+<section class="safety-note mt-3"><p class="mb-0"><strong>Jurnal ini bukan pemantauan. Jika kamu merasa tidak aman, hubungi guru BK sekarang.</strong></p></section>
+<div class="d-flex flex-wrap gap-2 mt-3"><button type="button" class="btn btn-outline-primary" data-print-page>Cetak jurnal</button><a class="btn btn-primary" href="{% url 'dashboard:journal_update' entry.pk %}">Ubah</a><a class="btn btn-outline-danger" href="{% url 'dashboard:journal_delete' entry.pk %}">Hapus</a><a class="btn btn-outline-secondary" href="{% url 'dashboard:journal_list' %}">Kembali</a></div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/print.js' %}" defer></script>{% endblock %}

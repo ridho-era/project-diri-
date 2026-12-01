@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}DIRI+ | Kenali Diri, Pahami Emosi{% endblock %}
+
+{% block content %}
+<section class="hero-section public-hero" aria-labelledby="public-hero-title">
+    <div class="row align-items-center gy-4 gx-lg-5">
+        <div class="col-12 col-lg-7">
+            <div class="public-hero-copy">
+                <span class="section-eyebrow">MEDIA BIMBINGAN PRIBADI</span>
+                <h1 class="hero-title" id="public-hero-title">
+                    Kenali dirimu,
+                    <span>pahami emosimu.</span>
+                </h1>
+                <p class="hero-description">
+                    Setiap orang memiliki pengalaman dan perasaan yang berbeda. DIRI+ mengajakmu mengenali emosi, memahami situasi, dan mempertimbangkan respons yang nyaman dan aman.
+                </p>
+                <div class="public-hero-actions">
+                    <a href="{% url 'emotions:list' %}" class="btn btn-primary btn-lg">Mulai Kenali Emosi</a>
+                    <a href="{% url 'core:page_detail' 'tentang' %}" class="btn btn-outline-primary btn-lg">Tentang DIRI+</a>
+                </div>
+                <div class="public-hero-note">
+                    <span class="public-hero-note-mark" aria-hidden="true">✓</span>
+                    <span>Belajar bertahap, tanpa harus membagikan refleksi pribadi.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <aside class="public-hero-card" aria-label="Panduan singkat menggunakan DIRI+">
+                <div class="public-hero-card-top">
+                    <span class="public-hero-symbol" aria-hidden="true">+</span>
+                    <span class="public-hero-card-kicker">RUANG UNTUK BERTUMBUH</span>
+                </div>
+                <h2>Mulai dari dirimu</h2>
+                <p>Tidak harus memahami semuanya sekaligus. Kamu boleh belajar secara bertahap dan melewati aktivitas yang belum nyaman.</p>
+                <ol class="public-steps-list">
+                    <li><span>01</span><div><strong>Kenali</strong><small>Perasaan yang sedang muncul.</small></div></li>
+                    <li><span>02</span><div><strong>Pahami</strong><small>Situasi dan kebutuhanmu.</small></div></li>
+                    <li><span>03</span><div><strong>Pertimbangkan</strong><small>Respons yang terasa aman.</small></div></li>
+                </ol>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section class="public-start-panel" aria-labelledby="home-entry-title">
+    <div class="public-start-copy">
+        <span class="section-eyebrow">PILIH CARA YANG NYAMAN</span>
+        <h2 id="home-entry-title">Mulai dengan cara yang nyaman</h2>
+        <p>Mode Latihan dapat digunakan tanpa akun dan jawaban refleksi tidak dikirim ke server. Akun siswa disediakan oleh Admin sekolah; setelah masuk, kamu dapat menyimpan jurnal secara pribadi dan memilih sendiri apakah akan membagikannya kepada Guru BK.</p>
+    </div>
+    <div class="public-start-actions">
+        <a class="btn btn-primary" href="{% url 'reflection:reflection' %}">Mulai tanpa login</a>
+        {% if not request.user.is_authenticated %}
+            <a class="btn btn-outline-primary" href="{% url 'accounts:login' %}">Masuk dengan akun sekolah</a>
+        {% else %}
+            <a class="btn btn-outline-primary" href="{{ request.user.dashboard_url }}">Buka dashboard</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="content-section public-content-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-eyebrow">LANGKAH PERTAMA</span>
+            <h2>Apa yang ingin kamu pelajari?</h2>
+            <p>Pilih aktivitas sesuai hal yang ingin kamu pahami.</p>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-md-6">
+            <article class="feature-card public-feature-card h-100">
+                <div class="feature-number" aria-hidden="true">01</div>
+                <h3>Kenali Emosi</h3>
+                <p>Pelajari berbagai emosi melalui deskripsi, tanda yang mungkin dirasakan, dan contoh ungkapan sehari-hari.</p>
+                <a href="{% url 'emotions:list' %}" class="text-link">Lihat daftar emosi <span aria-hidden="true">→</span></a>
+            </article>
+        </div>
+        <div class="col-12 col-md-6">
+            <article class="feature-card public-feature-card h-100">
+                <div class="feature-number" aria-hidden="true">02</div>
+                <h3>Refleksi Diri</h3>
+                <p>Belajar memperhatikan situasi, mengenali perasaan, memahami kebutuhan, dan mempertimbangkan respons.</p>
+                <a href="{% url 'reflection:reflection' %}" class="text-link">Mulai lembar refleksi <span aria-hidden="true">→</span></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="content-section public-content-section">
+    <div class="section-heading">
+        <div>
+            <span class="section-eyebrow">MATERI PILIHAN</span>
+            <h2>Mulai mengenali emosi</h2>
+            <p>Berikut beberapa materi yang dapat kamu pelajari.</p>
+        </div>
+        <a href="{% url 'emotions:list' %}" class="text-link">Lihat semua <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="row g-3">
+        {% for emotion in featured_emotions %}
+            <div class="col-12 col-sm-6 col-lg-3">
+                {% include "partials/emotion_card.html" with emotion=emotion %}
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <h3>Materi sedang disiapkan</h3>
+                    <p>Konten pengenalan emosi akan ditampilkan setelah dipublikasikan oleh pengelola.</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="closing-section public-closing-section">
+    <span class="public-closing-kicker">DUKUNGAN TETAP TERSEDIA</span>
+    <h2>Tidak harus melalui semuanya sendirian.</h2>
+    <p>Berbicara dengan Guru BK atau orang dewasa tepercaya juga dapat menjadi pilihan ketika kamu membutuhkan dukungan.</p>
+    <a href="{% url 'core:help' %}" class="btn btn-light btn-lg">Lihat informasi bantuan</a>
+</section>
+{% endblock %}

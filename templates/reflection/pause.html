@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Jeda Sebelum Merespons | DIRI+
+{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+
+    <span class="section-eyebrow">
+        AKTIVITAS MENJEDA
+    </span>
+
+    <h1>Jeda Sebelum Merespons</h1>
+
+    <p>
+        Terkadang kita membutuhkan waktu sejenak
+        sebelum menentukan apa yang ingin dilakukan.
+    </p>
+
+</header>
+
+
+<section class="safety-note mb-4">
+
+    <h2>Kamu boleh melakukannya dengan nyaman.</h2>
+
+    <p>
+        Semua langkah di bawah ini boleh dilewati.
+        Jangan memaksakan latihan napas jika terasa
+        tidak nyaman. Kamu dapat kembali beraktivitas
+        seperti biasa kapan saja.
+    </p>
+
+</section>
+
+
+<section class="module-card">
+
+    <div class="module-progress-header">
+
+        <span id="pause-step-label">
+            Langkah 1
+        </span>
+
+        <span id="pause-step-count">
+            1 dari {{ steps|length }}
+        </span>
+
+    </div>
+
+
+    <div
+        class="module-progress-track"
+        role="progressbar"
+        aria-label="Posisi langkah jeda"
+        aria-valuemin="1"
+        aria-valuemax="{{ steps|length }}"
+        aria-valuenow="1"
+        id="pause-progress"
+    >
+
+        <div
+            id="pause-progress-bar"
+            class="module-progress-bar"
+        ></div>
+
+    </div>
+
+
+    <div id="pause-step-container">
+
+        {% for step in steps %}
+
+            <section
+                class="pause-step"
+                data-pause-step
+                data-step-index="{{ forloop.counter0 }}"
+                {% if not forloop.first %}hidden{% endif %}
+                aria-labelledby="pause-title-{{ forloop.counter }}"
+            >
+
+                <span class="section-eyebrow">
+                    LANGKAH {{ forloop.counter }}
+                </span>
+
+                <h2 id="pause-title-{{ forloop.counter }}">
+                    {{ step.title }}
+                </h2>
+
+                <p>
+                    {{ step.instruction }}
+                </p>
+
+                {% if step.duration_seconds %}
+
+                    <p class="small text-secondary">
+                        Durasi panduan:
+                        {{ step.duration_seconds }} detik.
+                        Kamu boleh menyesuaikannya.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+        {% empty %}
+
+            <p>
+                Belum ada langkah jeda yang dipublikasikan.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+
+    <p
+        id="pause-live-message"
+        class="sr-status"
+        aria-live="polite"
+    ></p>
+
+
+    <div class="module-navigation">
+
+        <button
+            type="button"
+            id="pause-previous"
+            class="btn btn-outline-primary"
+            disabled
+        >
+            Sebelumnya
+        </button>
+
+
+        <div class="module-navigation-right">
+
+            <button
+                type="button"
+                id="pause-skip"
+                class="btn btn-outline-primary"
+            >
+                Lewati
+            </button>
+
+
+            <button
+                type="button"
+                id="pause-next"
+                class="btn btn-primary"
+            >
+                Berikutnya
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="module-card breathing-card mt-4">
+
+    <h2>Pemandu napas (opsional)</h2>
+
+    <p>
+        Kamu dapat menggunakan lingkaran ini sebagai
+        pengingat untuk memperhatikan napas.
+        Ikuti kenyamanan tubuhmu sendiri.
+    </p>
+
+
+    <div class="breathing-visual">
+
+        <div
+            id="breathing-circle"
+            class="breathing-circle"
+            aria-hidden="true"
+        >
+            <span>Bernapas</span>
+        </div>
+
+    </div>
+
+
+    <p
+        id="breathing-instruction"
+        class="breathing-instruction"
+        aria-live="polite"
+    >
+        Tekan mulai jika ingin mencoba panduan napas.
+    </p>
+
+
+    <p
+        id="breathing-count"
+        class="breathing-count"
+        aria-live="polite"
+    >
+        Siklus: 0
+    </p>
+
+
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+
+        <button
+            type="button"
+            id="breathing-start"
+            class="btn btn-primary"
+        >
+            Mulai
+        </button>
+
+        <button
+            type="button"
+            id="breathing-stop"
+            class="btn btn-outline-primary"
+            disabled
+        >
+            Hentikan
+        </button>
+
+    </div>
+
+
+    <p class="small text-secondary mt-3 mb-0">
+        Berhenti jika kamu merasa tidak nyaman.
+        Latihan ini bersifat pilihan dan bukan pengganti
+        bantuan profesional.
+    </p>
+
+</section>
+
+
+<div class="mt-4">
+
+    <a
+        href="{% url 'core:home' %}"
+        class="btn btn-outline-primary"
+    >
+        Kembali ke beranda
+    </a>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+{% load static %}
+
+<script
+    src="{% static 'js/pause.js' %}"
+    defer
+></script>
+
+{% endblock %}

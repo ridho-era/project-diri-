@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ situation.title }} | Kartu Situasi | DIRI+
+{% endblock %}
+
+{% block content %}
+
+<nav
+    aria-label="Breadcrumb"
+    class="site-breadcrumb"
+>
+    <ol>
+        <li>
+            <a href="{% url 'core:home' %}">
+                Beranda
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'situations:list' %}">
+                Kartu Situasi
+            </a>
+        </li>
+
+        <li aria-current="page">
+            {{ situation.title }}
+        </li>
+    </ol>
+</nav>
+
+
+<header class="page-header">
+
+    <span class="section-eyebrow">
+        KARTU SITUASI {{ current_number }} DARI {{ total_situations }}
+    </span>
+
+    <h1>{{ situation.title }}</h1>
+
+    <p>{{ situation.get_category_display }}</p>
+
+</header>
+
+
+<section class="module-card situation-main-card">
+
+    <h2>Apa yang terjadi dalam situasi ini?</h2>
+
+    <p class="situation-description">
+        {{ situation.description }}
+    </p>
+
+    <hr>
+
+    <div
+        id="situation-choice"
+        data-educational-note="{{ situation.educational_note }}"
+    >
+
+        <h2>
+            Perasaan apa yang mungkin muncul?
+        </h2>
+
+        <p>
+            Kamu boleh memilih satu atau beberapa pilihan.
+            Kamu juga boleh tidak memilih apa pun.
+        </p>
+
+
+        <div class="emotion-choice-list">
+
+            {% for emotion in emotions %}
+
+                <label
+                    class="emotion-choice"
+                    for="emotion-{{ emotion.pk }}"
+                >
+
+                    <input
+                        type="checkbox"
+                        id="emotion-{{ emotion.pk }}"
+                        value="{{ emotion.pk }}"
+                        data-emotion-choice
+                    >
+
+                    <span>
+                        {{ emotion.name }}
+                    </span>
+
+                </label>
+
+            {% empty %}
+
+                <p>
+                    Belum ada pilihan emosi yang dipublikasikan
+                    untuk situasi ini.
+                </p>
+
+            {% endfor %}
+
+
+            <label
+                class="emotion-choice"
+                for="emotion-other"
+            >
+
+                <input
+                    type="checkbox"
+                    id="emotion-other"
+                    value="other"
+                    data-emotion-choice
+                >
+
+                <span>
+                    Emosi lain
+                </span>
+
+            </label>
+
+        </div>
+
+
+        <div
+            id="educational-feedback"
+            class="educational-feedback"
+            hidden
+            tabindex="-1"
+        >
+
+            <h3>Hal yang dapat kamu pahami</h3>
+
+            <p>
+                {{ situation.educational_note }}
+            </p>
+
+        </div>
+
+
+        <p
+            id="situation-status"
+            class="small text-secondary mt-3"
+            aria-live="polite"
+        >
+            Pilihanmu hanya digunakan sementara
+            di halaman ini.
+        </p>
+
+    </div>
+
+</section>
+
+
+<div class="module-navigation">
+
+    <div>
+
+        {% if previous_situation %}
+
+            <a
+                href="{% url 'situations:detail' previous_situation.pk %}"
+                class="btn btn-outline-primary"
+            >
+                Sebelumnya
+            </a>
+
+        {% else %}
+
+            <a
+                href="{% url 'situations:list' %}"
+                class="btn btn-outline-primary"
+            >
+                Kembali
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="module-navigation-right">
+
+        {% if next_situation %}
+
+            <a
+                href="{% url 'situations:detail' next_situation.pk %}"
+                class="btn btn-outline-primary"
+            >
+                Lewati
+            </a>
+
+            <a
+                href="{% url 'situations:detail' next_situation.pk %}"
+                class="btn btn-primary"
+            >
+                Berikutnya
+            </a>
+
+        {% else %}
+
+            <a
+                href="{% url 'situations:list' %}"
+                class="btn btn-primary"
+            >
+                Selesai melihat
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<section class="info-note mt-4">
+
+    <h2>Catatan privasi</h2>
+
+    <p>
+        Pilihan emosi yang kamu buat tidak dikirim ke server
+        dan tidak disimpan. Ketika membuka halaman berikutnya,
+        pilihan pada halaman ini akan hilang.
+    </p>
+
+</section>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+{% load static %}
+
+<script
+    src="{% static 'js/situations.js' %}"
+    defer
+></script>
+
+{% endblock %}

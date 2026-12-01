@@ -1,0 +1,17 @@
+{% extends "admin_panel/base.html" %}
+{% block title %}Akun siswa dibuat | DIRI+{% endblock %}
+{% block content %}
+<header class="page-header">
+    <span class="section-eyebrow">PANEL ADMIN</span>
+    <h1>Akun siswa berhasil dibuat</h1>
+    <p>Salin kredensial berikut dan sampaikan kepada siswa melalui cara yang aman. Password tidak akan ditampilkan lagi setelah halaman ini ditinggalkan.</p>
+</header>
+<section class="module-card">
+    <dl class="row mb-3">
+        <dt class="col-sm-4">Alias akun</dt><dd class="col-sm-8"><code>{{ student.username }}</code></dd>
+        <dt class="col-sm-4">Password sementara</dt><dd class="col-sm-8"><code>{{ temporary_password }}</code></dd>
+    </dl>
+    <p class="text-secondary">Siswa wajib mengganti password pada login pertama dan membaca informasi penggunaan data sebelum memakai fitur jurnal.</p>
+    <a class="btn btn-primary" href="{% url 'dashboard:admin_student_list' %}">Kembali ke daftar siswa</a>
+</section>
+{% endblock %}

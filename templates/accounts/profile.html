@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Profil akun | DIRI+{% endblock %}
+{% block content %}
+<header class="page-header"><span class="section-eyebrow">PENGATURAN AKUN</span><h1>Profil akun</h1><p>Kelola alias akunmu. Akun siswa disediakan oleh Admin; data nama lengkap, NISN, alamat, dan surel tidak diminta.</p></header>
+<section class="module-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Simpan alias</button>
+        <a class="btn btn-outline-secondary" href="{{ request.user.dashboard_url }}">Kembali ke dashboard</a>
+    </form>
+    <hr>
+    <a href="{% url 'accounts:password_change' %}">Ganti password</a>
+</section>
+{% endblock %}

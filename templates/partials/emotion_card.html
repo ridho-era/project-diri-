@@ -1,0 +1,44 @@
+<article class="emotion-card h-100">
+
+    <div class="emotion-card-body">
+
+        <div class="emotion-card-top">
+
+            <span class="emotion-label">
+                Kenali emosi
+            </span>
+
+        </div>
+
+
+        <h2 class="emotion-card-title">
+
+            {{ emotion.name }}
+
+        </h2>
+
+
+        <p class="emotion-card-description">
+
+            {{ emotion.description|truncatewords:22 }}
+
+        </p>
+
+
+        <a
+            href="{% url 'emotions:detail' emotion.slug %}"
+            class="emotion-card-link"
+            aria-label="Pelajari lebih lanjut tentang {{ emotion.name }}"
+        >
+
+            Pelajari emosi ini
+
+            <span aria-hidden="true">
+                →
+            </span>
+
+        </a>
+
+    </div>
+
+</article>

@@ -1,0 +1,11 @@
+{% extends "admin_panel/base.html" %}
+{% block title %}Akun Siswa | Panel Admin{% endblock %}
+{% block content %}
+<header class="role-page-heading"><div><span class="role-kicker">PENGELOLAAN PENGGUNA</span><h1>Akun Siswa</h1><p>Admin menyediakan akun untuk siswa. Siswa tidak dapat mendaftar sendiri. Panel ini hanya menampilkan alias, kelas, status akun, dan status persetujuan.</p></div><a class="btn btn-primary" href="{% url 'dashboard:admin_student_new' %}">＋ Buat akun siswa</a></header>
+<section class="role-panel"><div class="role-section-heading mt-0"><div><h2>Daftar siswa</h2><p>Gunakan menu Kelola untuk mengubah status atau menghapus akun.</p></div><span class="role-result-count">{{ profiles|length }} siswa</span></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Alias</th><th>Kelas</th><th>Status akun</th><th>Persetujuan</th><th class="text-end">Tindakan</th></tr></thead><tbody>
+{% for profile in profiles %}<tr><td><strong>{{ profile.user.username }}</strong></td><td>{{ profile.school_class.name }}</td><td>{% if profile.user.is_active %}<span class="role-status-pill is-active">Aktif</span>{% else %}<span class="role-status-pill is-inactive">Nonaktif</span>{% endif %}</td><td>{% if profile.consent_at %}<span class="role-status-pill is-active">Sudah menyetujui</span>{% else %}<span class="role-status-pill is-pending">Menunggu siswa</span>{% endif %}</td><td class="text-end"><details class="role-action-menu"><summary>Kelola⌄</summary><div class="role-action-popover"><form method="post" action="{% url 'dashboard:admin_student_status' profile.user.pk %}">{% csrf_token %}<button type="submit">{% if profile.user.is_active %}Nonaktifkan akun{% else %}Aktifkan akun{% endif %}</button></form><a class="is-danger" href="{% url 'dashboard:admin_student_delete' profile.user.pk %}">Hapus akun</a></div></details></td></tr>
+{% empty %}<tr><td colspan="5"><div class="role-empty-state"><strong>Belum ada akun siswa</strong><span>Buat akun siswa dari tombol di bagian atas. Pendaftaran mandiri tidak tersedia.</span></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+<div class="role-callout mt-3">Privasi: Admin hanya dapat melihat alias, kelas, status akun, dan status persetujuan. Isi jurnal serta catatan tindak lanjut Guru BK tidak tersedia di panel ini.</div>
+{% endblock %}

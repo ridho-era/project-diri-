@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="DIRI+ adalah media psikoedukasi pengenalan emosi dan refleksi diri untuk siswa kelas X SMA.">
+    <meta name="theme-color" content="#14584f">
+    <title>{% block title %}DIRI+ | Kenali Diri, Pahami Emosi{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/diri-plus-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modules.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+    {% include "partials/navbar.html" %}
+    {% include "partials/site_notice.html" %}
+    <div class="container mt-3" aria-live="polite">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="status">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup pesan"></button>
+            </div>
+        {% endfor %}
+    </div>
+    <main id="main-content" class="container site-main" tabindex="-1">
+        {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.html" %}
+    {% include "partials/help_button.html" %}
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

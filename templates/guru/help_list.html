@@ -1,0 +1,8 @@
+{% extends "guru/base.html" %}
+{% block title %}Permintaan bantuan | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-page-heading"><div><span class="teacher-kicker">PENDAMPINGAN SISWA</span><h1>Permintaan bantuan</h1><p>Permintaan yang masuk berasal dari siswa di kelas yang kamu kelola. Catatan tindak lanjut bersifat internal.</p></div></header>
+<section class="teacher-panel teacher-list-panel"><form method="get" class="teacher-inline-filter"><div><label for="status-filter">Filter status</label><select id="status-filter" name="status" class="form-select"><option value="">Semua status</option>{% for key,label in statuses %}<option value="{{ key }}" {% if selected_status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button class="btn btn-primary" type="submit">Terapkan</button></form>
+<div class="teacher-request-list">{% for item in requests %}<a class="teacher-request-card" href="{% url 'dashboard:teacher_help_detail' item.pk %}"><span class="teacher-request-icon" aria-hidden="true">♡</span><span class="teacher-request-main"><strong>Permintaan #{{ item.pk }} · {{ item.student.username }}</strong><small>{{ item.created_at|date:"d M Y · H:i" }}</small></span><span class="teacher-status-pill {% if item.status == 'baru' %}is-new{% elif item.status == 'selesai' %}is-done{% else %}is-draft{% endif %}">{{ item.get_status_display }}</span><span class="teacher-request-arrow" aria-hidden="true">→</span></a>{% empty %}<div class="teacher-empty-state"><strong>Tidak ada permintaan</strong><span>Belum ada permintaan bantuan untuk filter ini.</span></div>{% endfor %}</div>
+</section>
+{% endblock %}

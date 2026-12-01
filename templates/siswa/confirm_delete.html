@@ -1,0 +1,6 @@
+{% extends "siswa/base.html" %}
+{% block title %}{{ page_title }} | DIRI+{% endblock %}
+{% block content %}
+<header class="role-page-heading"><div><span class="role-kicker">KONFIRMASI</span><h1>{{ page_title }}</h1><p>Periksa kembali sebelum melanjutkan.</p></div></header>
+<section class="role-panel role-confirm-panel"><div class="role-confirm-icon">!</div><p>{{ warning }}</p><p class="role-confirm-object"><strong>{{ object }}</strong></p><form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">{{ confirm_label|default:"Ya, lanjutkan" }}</button> <a class="btn btn-outline-secondary" href="javascript:history.back()">Batal</a></form></section>
+{% endblock %}

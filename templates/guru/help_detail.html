@@ -1,0 +1,6 @@
+{% extends "guru/base.html" %}
+{% block title %}Tindak lanjut permintaan | DIRI+{% endblock %}
+{% block content %}
+<header class="teacher-page-heading"><div><span class="teacher-kicker">PENDAMPINGAN SISWA</span><h1>Permintaan bantuan #{{ item.pk }}</h1><p>{{ item.student.username }} · Dikirim {{ item.created_at|date:"d M Y · H:i" }}</p></div><a class="btn btn-outline-secondary" href="{% url 'dashboard:teacher_help_list' %}">Kembali ke daftar</a></header>
+<div class="teacher-detail-grid"><section class="teacher-panel"><h2>Pesan siswa</h2><div class="teacher-message-content">{{ item.message|default:"Siswa tidak menambahkan pesan."|linebreaksbr }}</div><p class="teacher-detail-meta"><strong>Waktu yang diinginkan:</strong> {{ item.preferred_time|default:"Belum ditentukan" }}</p></section><section class="teacher-panel teacher-form-panel"><h2>Tindak lanjut</h2><p>Perbarui status dan catatan internal. Catatan ini tidak dapat dibaca Admin maupun siswa.</p><form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<button type="submit" class="btn btn-primary">Simpan tindak lanjut</button></form></section></div>
+{% endblock %}

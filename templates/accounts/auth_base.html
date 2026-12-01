@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14584f">
+    <meta name="description" content="Masuk ke akun DIRI+.">
+    <title>{% block title %}Akun | DIRI+{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/diri-plus-favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/modules.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="auth-layout-body">
+    <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+    <header class="auth-topbar">
+        <div class="container auth-topbar-inner">
+            <a class="auth-brand" href="{% url 'core:home' %}" aria-label="DIRI+ beranda"><img src="{% static 'images/diri-plus-logo-horizontal.webp' %}" alt="DIRI+ — Kenali, Pahami, Tumbuh" width="220" height="63"></a>
+            <nav class="auth-topbar-actions" aria-label="Navigasi akun">
+                <a class="auth-back-link" href="{% url 'core:home' %}">Kembali ke beranda</a>
+                <a class="btn btn-outline-primary auth-help-link" href="{% url 'core:help' %}">Hubungi Guru BK</a>
+            </nav>
+        </div>
+    </header>
+    <div class="auth-context-note">
+        <div class="container"><strong>Ruang akun DIRI+</strong><span>Media psikoedukasi, bukan alat diagnosis atau layanan konseling darurat.</span></div>
+    </div>
+    <div class="container auth-messages" aria-live="polite">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="status">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup pesan"></button>
+            </div>
+        {% endfor %}
+    </div>
+    <main id="main-content" class="auth-main" tabindex="-1">
+        {% block auth_content %}{% endblock %}
+    </main>
+    <footer class="auth-footer"><div class="container"><img class="auth-footer-mark" src="{% static 'images/diri-plus-symbol.webp' %}" alt="" aria-hidden="true" width="22" height="17"> © {% now "Y" %} DIRI+ · <a href="{% url 'core:page_detail' 'privasi' %}">Privasi</a> · <a href="{% url 'core:help' %}">Bantuan</a></div></footer>
+    {% include "partials/help_button.html" %}
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

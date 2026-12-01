@@ -1,0 +1,6 @@
+{% extends "siswa/base.html" %}
+{% block title %}Profil Saya | DIRI+{% endblock %}
+{% block content %}
+<header class="role-page-heading"><div><span class="role-kicker">PENGATURAN AKUN</span><h1>Profil saya</h1><p>Profil hanya menyimpan alias dan kelas yang ditetapkan untuk akunmu.</p></div></header>
+<section class="role-panel form-card"><div class="role-profile-identity"><span class="role-avatar">{{ request.user.username|slice:":1"|upper }}</span><div><strong>{{ request.user.username }}</strong><small>Siswa · Akun pribadi</small></div></div><form method="post" novalidate>{% csrf_token %}{% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}<button type="submit" class="btn btn-primary">Simpan alias</button></form><hr><div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-primary" href="{% url 'accounts:password_change' %}">Ganti password</a><a class="btn btn-outline-danger" href="{% url 'dashboard:student_delete_account' %}">Hapus akun</a></div></section>
+{% endblock %}

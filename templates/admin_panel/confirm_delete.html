@@ -1,0 +1,6 @@
+{% extends "admin_panel/base.html" %}
+{% block title %}{{ page_title }} | Panel Admin{% endblock %}
+{% block content %}
+<header class="role-page-heading"><div><span class="role-kicker">KONFIRMASI TINDAKAN</span><h1>{{ page_title }}</h1><p>Periksa kembali objek dan dampak tindakan sebelum melanjutkan.</p></div></header>
+<section class="role-panel role-confirm-panel"><div class="role-confirm-icon">!</div><p>{{ warning }}</p><p class="role-confirm-object"><strong>{{ object }}</strong></p><form method="post">{% csrf_token %}{% if not delete_blocked %}<button class="btn btn-danger" type="submit">{{ confirm_label|default:"Ya, lanjutkan" }}</button>{% else %}<button class="btn btn-secondary" type="button" disabled>Penghapusan tidak tersedia</button>{% endif %}<a class="btn btn-outline-secondary" href="javascript:history.back()">Batal</a></form></section>
+{% endblock %}

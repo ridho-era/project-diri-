@@ -1,0 +1,35 @@
+{% load static %}
+<footer class="site-footer">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-12 col-md-5">
+                <a class="footer-brand-link" href="{% url 'core:home' %}" aria-label="Kembali ke beranda DIRI+"><img class="footer-brand-logo" src="{% static 'images/diri-plus-logo-horizontal.webp' %}" alt="DIRI+ — Kenali, Pahami, Tumbuh" width="220" height="63" loading="lazy"></a>
+                <p>Media pengenalan emosi dan refleksi diri untuk mendukung layanan bimbingan pribadi.</p>
+                <p class="footer-small">Gunakan materi sesuai kenyamananmu.</p>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <h2 class="footer-heading">Jelajahi</h2>
+                <ul class="footer-links">
+                    <li><a href="{% url 'emotions:list' %}">Kenali Emosi</a></li>
+                    <li><a href="{% url 'situations:list' %}">Kartu Situasi</a></li>
+                    <li><a href="{% url 'reflection:pause' %}">Jeda</a></li>
+                    <li><a href="{% url 'reflection:reflection' %}">Refleksi</a></li>
+                    <li><a href="{% url 'reflection:strategies' %}">Strategi</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <h2 class="footer-heading">Informasi</h2>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:page_detail' 'tentang' %}">Tentang DIRI+</a></li>
+                    <li><a href="{% url 'core:page_detail' 'privasi' %}">Privasi</a></li>
+                    <li><a href="{% url 'core:page_detail' 'batas-layanan' %}">Batas Layanan</a></li>
+                    <li><a href="{% url 'core:help' %}">Hubungi Guru BK</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <p class="footer-copy mb-0">© {% now "Y" %} DIRI+. Media psikoedukasi, bukan pengganti layanan Guru BK.</p>
+    </div>
+</footer>

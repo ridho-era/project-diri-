@@ -1,0 +1,28 @@
+{% extends "accounts/auth_base.html" %}
+{% block title %}Persetujuan penggunaan data | DIRI+{% endblock %}
+{% block auth_content %}
+<section class="auth-page auth-consent-page" aria-labelledby="consent-title">
+    <header class="auth-page-heading">
+        <span class="section-eyebrow">LANGKAH AWAL AKUN</span>
+        <h1 id="consent-title">Informasi penggunaan data</h1>
+        <p>Baca informasi ini sebelum menggunakan fitur jurnal DIRI+.</p>
+    </header>
+    <section class="module-card auth-consent-card">
+        <p class="auth-consent-version">Versi persetujuan {{ setting.consent_version }}</p>
+        <div class="auth-consent-copy">{{ setting.consent_text|linebreaks }}</div>
+        <div class="alert alert-info" role="note">Materi publik dan Mode Latihan tetap dapat digunakan tanpa menyimpan jurnal. Persetujuan ini dicatat hanya ketika kamu memilih setuju.</div>
+        <form method="post" class="auth-consent-form">
+            {% csrf_token %}
+            <label class="form-check-label auth-consent-check" for="consent-check">
+                <input class="form-check-input" type="checkbox" name="consent" value="yes" id="consent-check" required>
+                Saya telah membaca dan menyetujui penggunaan data sebagaimana dijelaskan di atas.
+            </label>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button class="btn btn-primary" type="submit">Saya setuju dan lanjutkan</button>
+                <a class="btn btn-outline-secondary" href="{% url 'core:home' %}">Kembali ke materi publik</a>
+            </div>
+        </form>
+        <p class="small text-secondary mt-3 mb-0">Izin sekolah dan persetujuan wali, sesuai ketentuan sekolah, tetap harus diperoleh di luar sistem sebelum akun siswa digunakan dalam uji nyata.</p>
+    </section>
+</section>
+{% endblock %}

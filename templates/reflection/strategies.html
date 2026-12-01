@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Strategi Respons | DIRI+
+{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+
+    <span class="section-eyebrow">
+        PILIHAN LANGKAH
+    </span>
+
+    <h1>Strategi Respons</h1>
+
+    <p>
+        Berikut beberapa pilihan yang dapat kamu
+        pertimbangkan. Pilih strategi dan satu langkah
+        yang terasa sesuai untuk dicoba.
+    </p>
+
+</header>
+
+
+<section class="safety-note mb-4">
+
+    <h2>Setiap orang dapat memilih cara berbeda.</h2>
+
+    <p class="mb-0">
+        Tidak ada strategi yang wajib dipilih.
+        Kamu boleh mengganti pilihan atau tidak memilih
+        apa pun. Pastikan langkah yang kamu pilih
+        tetap aman dan nyaman.
+    </p>
+
+</section>
+
+
+<section class="module-card">
+
+    <h2>1. Pilih strategi</h2>
+
+    <p>
+        Pilih satu strategi yang ingin kamu pelajari.
+    </p>
+
+
+    <div class="strategy-choice-list">
+
+        {% for strategy in strategies %}
+
+            <label
+                class="strategy-choice"
+                id="strategy-card-{{ strategy.pk }}"
+                for="strategy-{{ strategy.pk }}"
+            >
+
+                <input
+                    type="radio"
+                    id="strategy-{{ strategy.pk }}"
+                    data-strategy-choice
+                    name="strategy-choice"
+                    value="{{ strategy.pk }}"
+                >
+
+                <span class="strategy-choice-content">
+
+                    <strong>
+                        {{ strategy.display_title }}
+                    </strong>
+
+                    <small>
+                        {{ strategy.display_description }}
+                    </small>
+                    {% if strategy.safety_note %}<small class="d-block">{{ strategy.safety_note }}</small>{% endif %}
+
+                </span>
+
+            </label>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <h3>Strategi belum tersedia</h3>
+
+                <p>
+                    Strategi akan muncul setelah pengelola
+                    mempublikasikan materi.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section
+    id="strategy-step-section"
+    class="module-card mt-4"
+    hidden
+>
+
+    <h2>2. Pilih satu langkah</h2>
+
+    <p id="strategy-selected-description"></p>
+
+
+    <div
+        id="strategy-step-choices"
+        class="strategy-step-list"
+    ></div>
+
+
+    <p
+        id="strategy-step-status"
+        class="sr-status"
+        aria-live="polite"
+    ></p>
+
+</section>
+
+
+<section
+    id="strategy-summary"
+    class="module-card strategy-summary mt-4"
+    hidden
+>
+
+    <span class="section-eyebrow">
+        LANGKAH YANG INGIN KUCOBA
+    </span>
+
+
+    <h2 id="summary-strategy-name"></h2>
+
+
+    <p id="summary-strategy-description"></p>
+
+
+    <div class="selected-step-box">
+
+        <h3>Langkah pilihanku</h3>
+
+        <p id="summary-step-text"></p>
+
+    </div>
+
+
+    <p class="small text-secondary">
+        Kartu ini dibuat sementara di browser.
+        Pilihan tidak dikirim ke server dan tidak disimpan.
+    </p>
+
+
+    <button
+        type="button"
+        id="strategy-print"
+        class="btn btn-primary"
+    >
+        Cetak / Simpan PDF
+    </button>
+
+</section>
+
+
+<section
+    id="strategy-print-area"
+    class="print-area"
+    hidden
+>
+
+    <h1>Langkah yang Ingin Kucoba</h1>
+
+    <h2 id="print-strategy-name"></h2>
+
+    <p id="print-strategy-description"></p>
+
+    <h3>Langkah pilihanku</h3>
+
+    <p id="print-step-text"></p>
+
+    <p>
+        Catatan ini merupakan pilihan pribadi
+        dan bukan hasil penilaian.
+    </p>
+
+</section>
+
+
+<div class="mt-4">
+
+    <a
+        href="{% url 'core:home' %}"
+        class="btn btn-outline-primary"
+    >
+        Kembali ke beranda
+    </a>
+
+</div>
+
+
+{{ strategy_data|json_script:"strategy-data" }}
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script
+    src="{% static 'js/strategies.js' %}"
+    defer
+></script>
+
+{% endblock %}
